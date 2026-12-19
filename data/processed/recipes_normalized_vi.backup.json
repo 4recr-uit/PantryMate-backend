@@ -1,0 +1,156 @@
+[
+  {
+    "nameVi": "Chapati Za Maji (Tanzanian Pancakes)",
+    "ingredients": [
+      {
+        "sourceIndex": 0,
+        "nameVi": "sữa",
+        "nameEn": "milk",
+        "quantity": null,
+        "unit": "cup",
+        "sourceText": "1 cup milk"
+      },
+      {
+        "sourceIndex": 1,
+        "nameVi": "trứng",
+        "nameEn": "eggs",
+        "quantity": null,
+        "unit": "cup",
+        "sourceText": "2 eggs"
+      },
+      {
+        "sourceIndex": 2,
+        "nameVi": "nước",
+        "nameEn": "water",
+        "quantity": null,
+        "unit": "cup",
+        "sourceText": "½ cup water"
+      },
+      {
+        "sourceIndex": 3,
+        "nameVi": "bột mì tất cả mục đích",
+        "nameEn": "all-purpose flour",
+        "quantity": null,
+        "unit": "cup",
+        "sourceText": "1 cup all-purpose flour"
+      },
+      {
+        "sourceIndex": 4,
+        "nameVi": "đường trắng",
+        "nameEn": "white sugar",
+        "quantity": null,
+        "unit": "cup",
+        "sourceText": "⅓ cup white sugar"
+      },
+      {
+        "sourceIndex": 5,
+        "nameVi": "muối",
+        "nameEn": "salt",
+        "quantity": null,
+        "unit": "tsp",
+        "sourceText": "1 tsp salt"
+      },
+      {
+        "sourceIndex": 6,
+        "nameVi": "dầu cải",
+        "nameEn": "canola oil",
+        "quantity": null,
+        "unit": "cup",
+        "sourceText": "Canola oil"
+      }
+    ],
+    "stepsVi": [
+      "Kết hợp sữa, trứng và nước.",
+      "Kết hợp bột mì, đường và muối.",
+      "Trộn từ từ hỗn hợp ướt vào hỗn hợp khô cho đến khi được một hỗn hợp mỏng giống như hỗn hợp crêpe. Nếu hỗn hợp quá đặc, thêm một lượng nước thêm.",
+      "Làm ấm hỗn hợp và để nghỉ trong khoảng 30–60 phút.",
+      "Nóng chảo trên lửa vừa.",
+      "Làm ướt chảo bằng một lượng nhỏ dầu cải, quay chảo để phủ đều bề mặt.",
+      "Đổ một lượng nhỏ hỗn hợp vào chảo. Ngay lập tức xoay chảo để phủ đều bề mặt bằng một lớp mỏng hỗn hợp.",
+      "Nấu bánh trong khoảng 1 phút. Sau đó, dùng thìa nhẹ nâng mép bánh, lật qua và nấu thêm 1 phút. Bánh nên có màu nâu nhẹ ở hai mặt.",
+      "Lấy bánh ra và đặt xuống một bên.",
+      "Lặp lại quy trình làm ướt và nướng cho đến khi hết hỗn hợp.",
+      "Dùng nóng."
+    ],
+    "id": "recipe_0571",
+    "nameEn": "Chapati Za Maji (Tanzanian Pancakes)",
+    "servings": null,
+    "cookingTime": "Prep: 10 minutesCooking: 20 minutesTotal: 30 minutes",
+    "category": "/wiki/Category:Pancake_recipes",
+    "sourceUrl": "https://en.wikibooks.org/wiki/Cookbook:Chapati_Za_Maji_(Tanzanian_Pancakes)",
+    "license": "CC-BY-SA-4.0",
+    "reviewed": false
+  },
+  {
+    "nameVi": "Crêpes II",
+    "ingredients": [
+      {
+        "sourceIndex": 0,
+        "nameVi": "bột mì",
+        "nameEn": "wheat flour",
+        "quantity": null,
+        "unit": "g",
+        "sourceText": "500 g wheat flour, sifted"
+      },
+      {
+        "sourceIndex": 1,
+        "nameVi": "sữa",
+        "nameEn": "milk",
+        "quantity": null,
+        "unit": "l",
+        "sourceText": "1 L milk"
+      },
+      {
+        "sourceIndex": 2,
+        "nameVi": "trứng",
+        "nameEn": "egg",
+        "quantity": null,
+        "unit": "piece",
+        "sourceText": "1 egg"
+      },
+      {
+        "sourceIndex": 3,
+        "nameVi": "bơ đã chảy",
+        "nameEn": "melted butter",
+        "quantity": null,
+        "unit": "g",
+        "sourceText": "50 g melted butter"
+      },
+      {
+        "sourceIndex": 4,
+        "nameVi": "muối",
+        "nameEn": "salt",
+        "quantity": null,
+        "unit": "pinch",
+        "sourceText": "1 pinch salt"
+      },
+      {
+        "sourceIndex": 5,
+        "nameVi": "dầu thực vật",
+        "nameEn": "vegetable oil",
+        "quantity": null,
+        "unit": "ml",
+        "sourceText": "Vegetable oil"
+      }
+    ],
+    "stepsVi": [
+      "Kết hợp trứng, sữa và muối. Trộn vào bột mì, sau đó trộn thêm bơ đã chảy để tạo thành hỗn hợp. Để hỗn hợp nghỉ ít nhất 30 phút.",
+      "Trộn đều hỗn hợp để phân bố các nguyên liệu.",
+      "Điều chỉnh nhiệt độ của bếp crêpe đến 160°C nếu có thể. Nếu không có thang nhiệt thì bạn phải tự tìm hiểu để biết điều gì là phù hợp. Như một hướng dẫn, hỗn hợp vẫn nên còn lỏng khi bạn hoàn thành lần di chuyển tròn đầu tiên khi trải hỗn hợp.",
+      "Làm sạch bếp bằng một miếng vải ngâm trong ít dầu thực vật. Bạn cần lặp lại bao nhiêu lần tùy thuộc vào loại bếp bạn dùng, nhưng nói chung thì nên làm trước mỗi chiếc crêpe.",
+      "Khi bếp đạt nhiệt độ, rót một ít hỗn hợp lên bếp. Nhanh chóng trải hỗn hợp trên bếp bằng các chuyển động tròn của một chiếc thìa trải hỗn hợp dạng T. Cẩn thận không làm rách hoặc kéo những vùng mà hỗn hợp đã đóng kết – điều này cần chút luyện tập. Không được cọ xát bề mặt – chuyển động phải xuất phát từ cổ tay, với một chuyển động chảy, không giữ thìa quá chặt.",
+      "Các cạnh của hỗn hợp sẽ nâng lên khi nấu – lật nó lại để nấu mặt còn lại bằng một chiếc thìa lưỡi rộng hoặc một chiếc dao chống nhiệt có tay không có góc.",
+      "Bắt đầu trang trí crêpe bằng các nguyên liệu rắn, nếu sử dụng. Nếu bạn muốn dùng một loại topping rất lỏng như marmalade, nước trái cây hoặc rượu, không nên làm điều đó trên bếp vì crêpe sẽ ẩm và bếp có thể bị dính. Nếu bạn muốn gấp crêpe khi hoàn thành, chỉ nên trang trí một nửa crêpe – nếu không thì nguyên liệu sẽ rớt xuống trong phần gấp, chất lỏng sẽ chảy ra và crêpe có thể trở nên lộn xộn.",
+      "Khi mặt dưới bắt đầu xuất hiện các vùng nâu, lấy ra khỏi bếp. Trang trí với các nguyên liệu còn lại.",
+      "Để phục vụ, cuộn hoặc gấp crêpe thành bốn phần hoặc sáu phần để dễ ăn ngay cả khi không dùng đũa. Bạn nên ăn ngay nếu không muốn crêpe bị nguội."
+    ],
+    "id": "recipe_0929",
+    "nameEn": "Crêpes II",
+    "servings": null,
+    "cookingTime": null,
+    "category": "/wiki/Category:Pancake_recipes",
+    "sourceUrl": "https://en.wikibooks.org/wiki/Cookbook:Cr%C3%AApes_II",
+    "license": "CC-BY-SA-4.0",
+    "reviewed": false
+  }
+]
