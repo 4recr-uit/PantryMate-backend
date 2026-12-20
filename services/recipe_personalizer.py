@@ -1,131 +1,540 @@
 import json
 import time
 
+from typing import Literal
+
 import ollama
-from pydantic import Field, create_model
+
+from pydantic import create_model
 
 from services.ingredient_matcher import normalize_name
 
 
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
+EXPIRY_THRESHOLD = 7
 
-def personalize_recipes(result, inventory, language="vi"):
+Focus = Literal["expiry", "inventory", "balanced"]
+
+
+# ====================================
+# FIND URGENT INVENTORY
+# ====================================
+
+def get_urgent_inventory(inventory):
+
+    urgent = {}
+
+    for item in inventory:
+
+        days = item["daysUntilExpiry"]
+
+        if item["quantity"] <= 0:
+            continue
+
+        if not 0 <= days <= EXPIRY_THRESHOLD:
+            continue
+
+        name = normalize_name(item["name"])
+
+        if name not in urgent or days < urgent[name]:
+
+            urgent[name] = days
+
+    return urgent
+
+
+# ====================================
+# JOIN INGREDIENT NAMES
+# ====================================
+
+def join_names(names, language):
+
+    names = list(dict.fromkeys(names))
+
+    if not names:
+        return ""
+
+    if len(names) == 1:
+        return names[0]
+
+    conjunction = (
+        " and "
+        if language == "en"
+        else " và "
+    )
+
+    return (
+        ", ".join(names[:-1])
+        + conjunction
+        + names[-1]
+    )
+
+
+# ====================================
+# WASTE REDUCTION
+# ====================================
+
+def build_waste_reduction(
+    recipe,
+    urgent,
+    language
+):
+
+    details = {}
+
+    for ingredient in recipe["ingredients"]:
+
+        canonical = ingredient["canonicalName"]
+
+        if canonical not in urgent:
+            continue
+
+        if ingredient["status"] not in [
+            "sufficient",
+            "insufficient"
+        ]:
+            continue
+
+        details[canonical] = {
+            "name": ingredient["name"],
+            "daysUntilExpiry": urgent[canonical]
+        }
+
+    details = sorted(
+        details.values(),
+        key=lambda item: item["daysUntilExpiry"]
+    )
+
+    names = [
+        item["name"]
+        for item in details
+    ]
+
+    if not details:
+
+        tip = (
+            "No matched ingredients nearing expiry."
+            if language == "en"
+            else "Không có nguyên liệu khớp đang sắp hết hạn."
+        )
+
+    else:
+
+        first = details[0]
+
+        name = first["name"]
+
+        days = first["daysUntilExpiry"]
+
+        if language == "en":
+
+            expiry_text = (
+                "expires today"
+                if days == 0
+                else f"expires in {days} day{'s' if days != 1 else ''}"
+            )
+
+            tip = (
+                f"Prioritize {name}, as a matching "
+                f"batch {expiry_text}."
+            )
+
+        else:
+
+            expiry_text = (
+                "đến hạn hôm nay"
+                if days == 0
+                else f"chỉ còn {days} ngày đến hạn"
+            )
+
+            tip = (
+                f"Ưu tiên sử dụng lô {name} "
+                f"{expiry_text}."
+            )
+
+    return {
+        "urgentIngredients": names,
+        "urgentIngredientDetails": details,
+        "tip": tip
+    }
+
+
+# ====================================
+# COLLECT VERIFIED RECIPE FACTS
+# ====================================
+
+def collect_recipe_facts(recipe):
+
+    available = []
+
+    sufficient = []
+
+    for ingredient in recipe["ingredients"]:
+
+        status = ingredient["status"]
+
+        if status in [
+            "sufficient",
+            "insufficient"
+        ]:
+
+            available.append(
+                ingredient["name"]
+            )
+
+        if status == "sufficient":
+
+            sufficient.append(
+                ingredient["name"]
+            )
+
+    return {
+        "availableIngredients": list(
+            dict.fromkeys(available)
+        ),
+
+        "sufficientCount": len(sufficient),
+
+        "totalIngredients": len(
+            recipe["ingredients"]
+        ),
+
+        "missingCount": len(
+            recipe["missingIngredients"]
+        ),
+
+        "needsReviewCount": len(
+            recipe.get("needsReview", [])
+        ),
+
+        "urgentIngredients": (
+            recipe["wasteReduction"][
+                "urgentIngredients"
+            ]
+        )
+    }
+
+
+# ====================================
+# BUILD VERIFIED PERSONALIZATION
+# ====================================
+
+def build_ai_reason(facts, focus, language):
+
+    available = facts["availableIngredients"]
+
+    urgent = facts["urgentIngredients"]
+
+    sufficient = facts["sufficientCount"]
+
+    total = facts["totalIngredients"]
+
+    missing = facts["missingCount"]
+
+    needs_review = facts["needsReviewCount"]
+
+    available_text = join_names(
+        available[:4],
+        language
+    )
+
+    urgent_text = join_names(
+        urgent[:4],
+        language
+    )
+
+    # Không cho phép focus expiry nếu
+    # không có dữ liệu nguyên liệu sắp hết hạn.
+    if focus == "expiry" and not urgent:
+
+        focus = "inventory"
+
+    sentences = []
+
+    # ====================================
+    # ENGLISH RESPONSE
+    # ====================================
+
+    if language == "en":
+
+        if focus == "expiry" and urgent_text:
+
+            sentences.append(
+                f"This recipe helps make use of "
+                f"{urgent_text}, which are nearing expiry."
+            )
+
+        elif focus == "balanced" and urgent_text:
+
+            sentences.append(
+                f"This recipe matches ingredients "
+                f"in your inventory, including "
+                f"{urgent_text} nearing expiry."
+            )
+
+        elif available_text:
+
+            sentences.append(
+                f"This recipe can make use of "
+                f"{available_text} from your inventory."
+            )
+
+        else:
+
+            sentences.append(
+                "This recipe was selected based on "
+                "its relevance to your inventory."
+            )
+
+        sentences.append(
+            f"You have sufficient quantities for "
+            f"{sufficient}/{total} ingredient entries."
+        )
+
+        if missing > 0:
+
+            sentences.append(
+                f"{missing} ingredient entries "
+                f"need to be purchased or supplemented."
+            )
+
+        if needs_review > 0:
+
+            sentences.append(
+                f"{needs_review} ingredient entries "
+                f"require confirmation."
+            )
+
+    # ====================================
+    # VIETNAMESE RESPONSE
+    # ====================================
+
+    else:
+
+        if focus == "expiry" and urgent_text:
+
+            sentences.append(
+                f"Món ăn giúp tận dụng "
+                f"{urgent_text} đang sắp hết hạn."
+            )
+
+        elif focus == "balanced" and urgent_text:
+
+            sentences.append(
+                f"Món ăn phù hợp với một phần "
+                f"nguyên liệu hiện có, đồng thời "
+                f"giúp tận dụng {urgent_text} "
+                f"đang sắp hết hạn."
+            )
+
+        elif available_text:
+
+            sentences.append(
+                f"Món ăn có thể tận dụng "
+                f"{available_text} hiện có trong kho."
+            )
+
+        else:
+
+            sentences.append(
+                "Món ăn được đề xuất dựa trên "
+                "mức độ liên quan với nguyên liệu trong kho."
+            )
+
+        sentences.append(
+            f"Bạn đã có đủ số lượng cho "
+            f"{sufficient}/{total} mục nguyên liệu."
+        )
+
+        if missing > 0:
+
+            sentences.append(
+                f"Có {missing} mục nguyên liệu "
+                f"cần mua thêm hoặc bổ sung."
+            )
+
+        if needs_review > 0:
+
+            sentences.append(
+                f"Có {needs_review} mục nguyên liệu "
+                f"cần kiểm tra lại."
+            )
+
+    return " ".join(sentences), focus
+
+
+# ====================================
+# DEFAULT FOCUS
+# ====================================
+
+def choose_default_focus(facts):
+
+    if facts["urgentIngredients"]:
+        return "expiry"
+
+    return "inventory"
+
+
+# ====================================
+# HYBRID PERSONALIZATION
+# ====================================
+
+def personalize_recipes(
+    result,
+    inventory,
+    language="vi"
+):
 
     if language not in ("vi", "en"):
-        raise ValueError("Unsupported recipe language")
 
-    target_language = (
-        "English"
-        if language == "en"
-        else "Vietnamese"
-    )
+        raise ValueError(
+            "Unsupported recipe language"
+        )
 
     recipes = result["recipes"]
 
     if not recipes:
         return result
 
-    # Tạo JSON Schema theo số lượng món ăn
+    urgent = get_urgent_inventory(
+        inventory
+    )
+
+    context = []
+
+    facts_map = {}
+
+    # ====================================
+    # PYTHON DATA PROCESSING
+    # ====================================
+
+    for index, recipe in enumerate(
+        recipes,
+        start=1
+    ):
+
+        key = f"recipe_{index}"
+
+        recipe["wasteReduction"] = (
+            build_waste_reduction(
+                recipe,
+                urgent,
+                language
+            )
+        )
+
+        facts = collect_recipe_facts(
+            recipe
+        )
+
+        facts_map[key] = facts
+
+        context.append({
+            "key": key,
+
+            "name": recipe["name"],
+
+            "availableIngredients": (
+                facts["availableIngredients"][:5]
+            ),
+
+            "urgentIngredients": (
+                facts["urgentIngredients"][:5]
+            ),
+
+            "sufficientCount": (
+                facts["sufficientCount"]
+            ),
+
+            "totalIngredients": (
+                facts["totalIngredients"]
+            ),
+
+            "missingCount": (
+                facts["missingCount"]
+            ),
+
+            "needsReviewCount": (
+                facts["needsReviewCount"]
+            )
+        })
+
+    # ====================================
+    # LLM RESPONSE SCHEMA
+    # ====================================
+
     PersonalizationResponse = create_model(
         "PersonalizationResponse",
         **{
             f"recipe_{i}": (
-                str,
-                Field(min_length=1, max_length=150)
+                Focus,
+                ...
             )
-            for i in range(1, len(recipes) + 1)
+            for i in range(
+                1,
+                len(recipes) + 1
+            )
         }
     )
 
-    # Nguyên liệu sắp hết hạn
-    urgent = {
-        normalize_name(item["name"]): item["name"]
-        for item in inventory
-        if 0 <= item["daysUntilExpiry"] <= 7
-        and item["quantity"] > 0
-    }
-
-    context = []
-
-    for index, recipe in enumerate(recipes, start=1):
-
-        sufficient = []
-        urgent_used = []
-        missing = []
-
-        for ingredient in recipe["ingredients"]:
-
-            name = ingredient["canonicalName"]
-            status = ingredient["status"]
-
-            if status == "sufficient":
-                sufficient.append(ingredient["name"])
-
-            if (
-                name in urgent
-                and status in ["sufficient", "insufficient"]
-            ):
-                urgent_used.append(ingredient["name"])
-
-        for ingredient in recipe["missingIngredients"]:
-            missing.append(ingredient["name"])
-
-        context.append({
-            "key": f"recipe_{index}",
-            "name": recipe["name"],
-            "sufficient": sufficient,
-            "urgentIngredients": urgent_used,
-            "missing": missing
-        })
-
-    expected_format = {
-        f"recipe_{i}": (
-            "Short recommendation reason"
-            if language == "en"
-            else "Lý do đề xuất ngắn gọn"
-        )
-        for i in range(1, len(recipes) + 1)
-    }
+    # ====================================
+    # AI DECISION PROMPT
+    # ====================================
 
     prompt = f"""
+Choose the most useful recommendation focus
+for each recipe.
+
 Recipe data:
 
 {json.dumps(context, ensure_ascii=False)}
 
-Write one short sentence explaining each recipe recommendation.
+Available focus options:
 
-Requirements:
+expiry:
+Highlight ingredients nearing expiration.
 
-- Write every reason in {target_language}.
-- Prioritize ingredients nearing expiration.
-- Do not invent information.
-- Do not modify the recipe.
-- Maximum 20 words per reason.
-- Use exactly the key provided for each recipe.
-- Do not return an array or recipeIndex.
-- Return only JSON.
+inventory:
+Highlight ingredients available in inventory.
 
-Format:
+balanced:
+Highlight both inventory availability
+and waste reduction.
 
-{json.dumps(expected_format, ensure_ascii=False)}
+Rules:
+- Prefer expiry if urgent ingredients exist.
+- Use inventory if no urgent ingredients exist.
+- Choose one focus per recipe.
+- Return only JSON using the provided schema.
+- Do not generate recipe instructions.
+- Do not generate explanations or quantities.
 """
 
     start = time.monotonic()
 
+    focus_map = {}
+
+    source = "llm+rules"
+
+    # ====================================
+    # QWEN3 REASONING
+    # ====================================
+
     try:
 
         response = ollama.chat(
+
             model=MODEL,
 
             messages=[
                 {
                     "role": "system",
                     "content": (
-                        "You are PantryMate's assistant. "
-                        f"Respond only in {target_language}. "
-                        "Use only the provided data. "
-                        "Keep reasons concise and follow the JSON schema." 
+                        "You are PantryMate's "
+                        "recommendation decision assistant. "
+                        "Select one valid focus "
+                        "for every recipe."
                     )
                 },
                 {
@@ -134,53 +543,101 @@ Format:
                 }
             ],
 
-            format=PersonalizationResponse.model_json_schema(),
+            format=(
+                PersonalizationResponse
+                .model_json_schema()
+            ),
 
             stream=False,
 
             options={
                 "temperature": 0.1,
-                "num_ctx": 2048,
-                "num_predict": 256,
+                "num_ctx": 4096,
+                "num_predict": 128,
                 "num_thread": 4
             },
 
-            keep_alive="5m"
+            keep_alive="15m"
         )
 
-        # Debug
-        print("Done reason:", response.done_reason)
-        print("Output tokens:", response.eval_count)
-
         validated = (
-            PersonalizationResponse.model_validate_json(
+            PersonalizationResponse
+            .model_validate_json(
                 response.message.content
             )
         )
 
-        # Gán lý do cho từng món
-        for index, recipe in enumerate(recipes, start=1):
-
-            key = f"recipe_{index}"
-
-            recipe["aiReason"] = getattr(
-                validated,
-                key
-            )
+        focus_map = validated.model_dump()
 
         print(
-            "Personalization time:",
-            round(time.monotonic() - start, 2),
-            "seconds"
+            "Done reason:",
+            response.done_reason
+        )
+
+        print(
+            "Input tokens:",
+            response.prompt_eval_count
+        )
+
+        print(
+            "Output tokens:",
+            response.eval_count
         )
 
     except Exception as error:
 
-        print("Personalization failed:", error)
+        print(
+            "Personalization failed:",
+            error
+        )
 
-        # Fallback nếu LLM gặp lỗi
-        for recipe in recipes:
+        source = "rules-fallback"
 
-            recipe["aiReason"] = recipe["description"]
+    # ====================================
+    # BUILD FINAL VERIFIED RESPONSE
+    # ====================================
+
+    for index, recipe in enumerate(
+        recipes,
+        start=1
+    ):
+
+        key = f"recipe_{index}"
+
+        facts = facts_map[key]
+
+        focus = focus_map.get(
+            key,
+            choose_default_focus(facts)
+        )
+
+        reason, validated_focus = (
+            build_ai_reason(
+                facts,
+                focus,
+                language
+            )
+        )
+
+        recipe["aiReason"] = reason
+
+        recipe["personalization"] = {
+            "focus": validated_focus,
+            "source": source
+        }
+
+    print(
+        "Personalization source:",
+        source
+    )
+
+    print(
+        "Personalization time:",
+        round(
+            time.monotonic() - start,
+            2
+        ),
+        "seconds"
+    )
 
     return result
