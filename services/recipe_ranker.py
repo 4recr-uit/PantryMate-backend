@@ -133,22 +133,35 @@ PROTEIN_FAMILIES = {
 }
 
 
-def get_protein_family(name):
+def get_protein_families(name):
 
     name = normalize_name(name)
 
-    # Không xem nước dùng và gia vị là thịt
     excluded = [
         "broth",
         "stock",
         "bouillon",
         "sauce",
         "seasoning",
-        "flavor"
+        "flavor",
+        "flavour",
+        "fat",
+        "powder",
+        "paste"
     ]
 
-    if any(word in name for word in excluded):
-        return None
+    # Nước dùng, gia vị và sốt không được
+    # tính như nguyên liệu thịt chính.
+    if any(
+        re.search(
+            rf"\b{re.escape(word)}\b",
+            name
+        )
+        for word in excluded
+    ):
+        return set()
+
+    families = set()
 
     for family, variants in PROTEIN_FAMILIES.items():
 
@@ -158,37 +171,74 @@ def get_protein_family(name):
                 rf"(?<!\w){re.escape(variant)}(?!\w)",
                 name
             ):
-                return family
+                families.add(family)
+                break
 
-    return None
+    return families
 
 
 def calculate_main_ingredient_score(recipe, inventory):
 
-    inventory_families = {
-        get_protein_family(item["name"])
-        for item in inventory
-        if item["quantity"] > 0
-        and item["daysUntilExpiry"] >= 0
-    }
+    inventory_families = set()
+    inventory_protein_names = set()
 
-    inventory_families.discard(None)
+    for item in inventory:
 
-    recipe_families = {
-        get_protein_family(ingredient["nameEn"])
-        for ingredient in recipe["ingredients"]
-    }
+        if (
+            item["quantity"] <= 0
+            or item["daysUntilExpiry"] < 0
+        ):
+            continue
 
-    recipe_families.discard(None)
+        name = normalize_name(item["name"])
 
+        families = get_protein_families(name)
+
+        if families:
+
+            inventory_families.update(families)
+            inventory_protein_names.add(name)
+
+    # Không có thịt, cá hoặc tôm trong kho.
     if not inventory_families:
         return None
 
-    matched = (
-        inventory_families & recipe_families
+    recipe_families = set()
+    recipe_protein_names = set()
+
+    for ingredient in recipe["ingredients"]:
+
+        name = normalize_name(
+            ingredient["nameEn"]
+        )
+
+        families = get_protein_families(name)
+
+        if families:
+
+            recipe_families.update(families)
+            recipe_protein_names.add(name)
+
+    # Khớp trực tiếp tên nguyên liệu.
+    exact_matches = (
+        inventory_protein_names
+        & recipe_protein_names
     )
 
-    return len(matched) / len(inventory_families)
+    if exact_matches:
+        return 1.0
+
+    # Khớp nhóm nguyên liệu nhưng không
+    # nhất thiết thay thế được hoàn toàn.
+    family_matches = (
+        inventory_families
+        & recipe_families
+    )
+
+    if family_matches:
+        return 0.6
+
+    return 0.0
 
 
 def rank_recipe(recipe, inventory, semantic_score):
@@ -238,10 +288,10 @@ def rank_recipe(recipe, inventory, semantic_score):
         main_score = query_score
 
     final_score = (
-        0.35 * query_score
-        + 0.20 * main_score
+        0.25 * query_score
+        + 0.25 * main_score
         + 0.15 * ingredient_score
-        + 0.15 * expiry_score
+        + 0.20 * expiry_score
         + 0.10 * quantity_score
         + 0.05 * semantic_score
     )
@@ -250,9 +300,24 @@ def rank_recipe(recipe, inventory, semantic_score):
         matching["missingIngredients"]
     )
 
+    total_ingredients = max(
+        1,
+        len(recipe["ingredients"])
+    )
+
+    missing_ratio = (
+        missing_count / total_ingredients
+    )
+
+    review_count = len(
+        matching.get("needsReview", [])
+    )
+
     missing_penalty = min(
-        0.25,
-        missing_count * 0.015
+        0.30,
+        0.10 * missing_ratio
+        + 0.015 * missing_count
+        + 0.01 * review_count
     )
 
     final_score = max(
