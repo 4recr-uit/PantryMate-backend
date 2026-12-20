@@ -2,7 +2,7 @@
   "recipe_0336": {
     "nameVi": "Binagoongan (Thịt heo xào mắm tôm Philippines)",
     "stepsVi": [
-      "Xào miếng thịt lợn trong dầu nóng.",
+      "Chiên các miếng thịt heo trong dầu nóng.",
       "Khi thịt heo đã vàng, thêm tỏi, hành tây và cà chua vào xào.",
       "Thêm tôm.",
       "Thêm các nguyên liệu còn lại, đun nhỏ lửa đến khi thịt mềm. Có thể đun cho nước sốt sánh lại.",
@@ -396,7 +396,7 @@
     "reviewed": false
   },
   "recipe_0016": {
-    "nameVi": "Acid Drops",
+    "nameVi": "Kẹo chua",
     "stepsVi": [
       "Đun đường, nước và cream of tartar ở nhiệt độ trung bình thấp cho đến khi tạo thành nước cạn, đạt nhiệt độ 310°F (155°C - độ cứng của đường), hoặc có màu nâu nhạt. Khi đổ ra đĩa lạnh, nước cạn phải cứng hoàn toàn và khi lạnh thì vỡ khi nhai.",
       "Rót hỗn hợp ra một bề mặt đun nóng đã được xả dầu, rồi rắc thêm axit citric.",
@@ -800,7 +800,7 @@
     "reviewed": false
   },
   "recipe_0088": {
-    "nameVi": "Biscuits Anzac I",
+    "nameVi": "Bánh quy Anzac I",
     "stepsVi": [
       "Trộn bột mì, đường, lúa mạch và cùi dừa vào một chiếc bát.",
       "Nấu chảy nước dừa và bơ trong một chiếc nồi nấu. Thêm baking soda và nước vào hỗn hợp nước dừa.",
@@ -821,7 +821,7 @@
     "reviewed": false
   },
   "recipe_0089": {
-    "nameVi": "Biscuits Anzac II",
+    "nameVi": "Bánh quy Anzac II",
     "stepsVi": [
       "Trộn bột mì (đã rây), lúa mạch nướng, dừa xay khô và đường nâu vào một chiếc bát.",
       "Nấu bơ và dầu vàng trong một cái nồi trên lửa nhỏ.",
@@ -913,7 +913,7 @@
       "mật rỉ đường đậm đặc",
       "thạch táo",
       "giấm táo",
-      "chipotle-based hot sauce"
+      "tương ớt chipotle"
     ],
     "reviewed": false
   },
@@ -1302,7 +1302,7 @@
     "reviewed": false
   },
   "recipe_0141": {
-    "nameVi": "Frittata Asparagus",
+    "nameVi": "Trứng chiên măng tây kiểu Ý",
     "stepsVi": [
       "Trong một bát, trộn đều trứng, sữa, basil, muối và tiêu. Đặt một bên.",
       "Nóng lò nướng/loại nướng ở nhiệt độ 350°F (175°C). Nóng dầu ô liu trong chảo chịu nhiệt ở lửa vừa.",
@@ -1352,9 +1352,9 @@
     ],
     "ingredientsVi": [
       "kem chua",
-      "cream cheese (not low-fat)",
+      "phô mai kem nguyên béo",
       "trứng",
-      "baking cocoa",
+      "bột ca cao làm bánh",
       "bột espresso hòa tan"
     ],
     "reviewed": false
@@ -1582,7 +1582,7 @@
       "Nướng trong 2 giờ 30 phút. Kiểm tra sau 1 giờ để xem độ ẩm, thêm nước nếu cần để duy trì độ ẩm phù hợp. Nếu đậu có quá nhiều chất lỏng, lấy nắp ra và nướng thêm một chút."
     ],
     "ingredientsVi": [
-      "nước mắm",
+      "đậu trắng (Navy, Great Northern hoặc Pea), có thể thay bằng đậu đen, đậu thận hoặc đậu lima",
       "thịt xông khói",
       "hành tây",
       "đường nâu",
@@ -1738,7 +1738,7 @@
       "Trộn tất cả các nguyên liệu lại với nhau bằng thìa đục dây cho đến khi đều nhau."
     ],
     "ingredientsVi": [
-      "nước mắm balsamic (nên dùng loại đã chín và/or Ý)",
+      "giấm balsamic (ưu tiên loại ủ lâu năm hoặc sản xuất tại Ý)",
       "dầu oliu Ý",
       "muối",
       "một ít bột tiêu đen",
@@ -2241,9 +2241,9 @@
       "Để sử dụng, đun nóng nước sốt cùng với một lượng thịt đã nấu chín."
     ],
     "ingredientsVi": [
-      "ketchup (catsup)",
+      "tương cà",
       "mật rỉ đường",
-      "\"concentrated\" liquid smoke flavoring"
+      "hương khói lỏng cô đặc"
     ],
     "reviewed": false
   },
@@ -2660,7 +2660,7 @@
       "đường ớt cay xay",
       "nước chua nâu",
       "bột thì là Ai Cập",
-      "achiote (annatto)",
+      "hạt điều màu",
       "muối",
       "tiêu đen"
     ],
@@ -2854,7 +2854,7 @@
       "Cắt thịt mỏng, nhưng không mỏng như giấy.",
       "Nóng dầu trong nồi chống dính ở nhiệt độ cao. Khi dầu nóng nhưng chưa bốc khói, cho thịt vào. Xào nhanh.",
       "Trong lúc xào thịt, thêm dầu hạt hướng dương, hạt hướng dương xay và gừng cạo. Nấu cho đến khi thịt chuyển sang màu nâu đều.",
-      "Thêm nước mắm. Tiếp tục nấu cho đến khi nước bị bốc hơi hết.",
+      "Thêm nước tương và tiếp tục đun đến khi cạn nước.",
       "Đặt gạo vào mỗi bát.",
       "Đặt các món đã chế biến như namul, thịt bò, dưa leo và trứng lên trên gạo. Chúng nên được sắp xếp riêng biệt và bắt mắt. Trứng đặt ở giữa. Gochujang, kim chi và bất kỳ rau củ khác như rễ hoặc lá đều được phục vụ kèm theo trong các bát nhỏ để mọi người tự chọn.",
       "Nếu sử dụng dolsots (nồi gốm Hàn Quốc) để phục vụ bibimbap, quá trình chuẩn bị sẽ khác một chút:",
@@ -2918,7 +2918,7 @@
     "reviewed": false
   },
   "recipe_0340": {
-    "nameVi": "Biscuits and Gravy",
+    "nameVi": "Bánh biscuit ăn kèm sốt thịt",
     "stepsVi": [
       "Làm bột bánh biscuit dạng cắt.",
       "Đặt các chiếc bánh biscuit cắt vào lò khi bạn thêm dầu bacon vào chảo trong quá trình làm nước cay dưới đây (bước 3).",
@@ -2946,7 +2946,7 @@
     "reviewed": false
   },
   "recipe_0341": {
-    "nameVi": "Biscuits II",
+    "nameVi": "Bánh biscuit II",
     "stepsVi": [
       "Nhiệt độ lò 200 °C (392 °F).",
       "Lắc bột mì, muối và baking powder hai lần trong một bát.",
@@ -2967,7 +2967,7 @@
     "reviewed": false
   },
   "recipe_0342": {
-    "nameVi": "Biscuits III",
+    "nameVi": "Bánh biscuit III",
     "stepsVi": [
       "Nhiệt độ lò 220 °C (428 °F). Dùng dầu mỡ để xả chảo nướng.",
       "Trộn trứng và sữa vào chén.",
@@ -3394,7 +3394,7 @@
     "reviewed": false
   },
   "recipe_0399": {
-    "nameVi": "Braai (Zambian Barbecue)",
+    "nameVi": "Thịt nướng kiểu Zambia (Braai)",
     "stepsVi": [
       "Trong một bát trộn, kết hợp onion đã cắt nhỏ, gừng đã xay nhuyễn, dầu thực vật, nước cốt cam, trái ớt, ớt cay, cumin bột, coriander bột và muối. Trộn đều để tạo thành một hỗn hợp ngâm.",
       "Thêm các miếng thịt bò vào hỗn hợp ngâm và đảo đều cho đến khi chúng được bao phủ đều. Đậy nắp bát bằng giấy bọc hoặc nắp và để thịt bò ngâm trong tủ lạnh ít nhất 1 giờ, hoặc tốt nhất là qua đêm để tăng hương vị.",
@@ -3497,21 +3497,21 @@
     ],
     "ingredientsVi": [
       "chaat masala",
-      "amchur (dried green mango) powder",
+      "bột xoài xanh khô (amchur)",
       "bột ớt đỏ",
       "bột hạt mùi",
-      "jeera (cumin) powder",
+      "bột thì là Ai Cập",
       "rau mùi (coriander)",
       "hing",
       "tiêu đen",
-      "2 spoons of lemon juice",
-      "black salt (according to taste)",
+      "2 thìa nước cốt chanh vàng",
+      "muối đen (tùy khẩu vị)",
       "khoai tây",
       "moong dal",
-      "tamarind",
+      "me",
       "đường",
       "boondi",
-      "15 small puris"
+      "15 bánh puri nhỏ"
     ],
     "reviewed": false
   },
@@ -3611,18 +3611,18 @@
       "Tăng nhiệt độ lên 425 °F (220 °C), và nướng thêm 10 phút. Dùng ngay sau khi hoàn thành."
     ],
     "ingredientsVi": [
-      "brioche bread",
-      "shelled walnuts",
+      "bánh mì brioche",
+      "nhân óc chó",
       "táo khô",
       "muối",
       "tiêu",
       "mật ong",
       "bơ lạt",
       "đường nâu",
-      "diced red onion",
+      "hành tây tím thái hạt lựu",
       "tỏi",
-      "dried rubbed sage",
-      "diced celery"
+      "lá xô thơm khô vò vụn",
+      "cần tây thái hạt lựu"
     ],
     "reviewed": false
   },
@@ -3650,7 +3650,7 @@
     "reviewed": false
   },
   "recipe_0424": {
-    "nameVi": "Broccoli Kugel",
+    "nameVi": "Kugel bông cải xanh",
     "stepsVi": [
       "Nhiệt độ lò 175°C (350°F).",
       "Nóng chảy margarine và trộn thêm bột mì.",
@@ -3770,12 +3770,12 @@
   "recipe_0435": {
     "nameVi": "Nước sốt nâu (Hartshorne)",
     "stepsVi": [
-      "Trộn đều đường, nước mắm Pháp, dầu ô liu, dầu wasabi, muối và tiêu.",
+      "Trộn đều đường, giấm Pháp, dầu ô liu, mù tạt, muối và tiêu.",
       "Dùng hoặc bảo quản trong chai."
     ],
     "ingredientsVi": [
       "đường",
-      "nước mắm Pháp",
+      "giấm Pháp",
       "dầu ô liu",
       "mù tạt",
       "muối",
@@ -3875,7 +3875,7 @@
       "khoai tây",
       "muối",
       "phan tuong phong (hladkej múky)",
-      "che che bryndze",
+      "phô mai bryndza cắt nhỏ",
       "bacon (údenej slaniny)"
     ],
     "reviewed": false
@@ -3921,19 +3921,19 @@
     "reviewed": false
   },
   "recipe_0456": {
-    "nameVi": "Burger Bulghur",
+    "nameVi": "Burger lúa mì bulgur",
     "stepsVi": [
-      "Nấu nước sôi.",
-      "Trong khi nước đang đun, dùng chảo dày hoặc chảo để xào gừng và bulghur trong dầu ở nhiệt độ trung bình đến cao trong 2 phút, đảo đều thường xuyên.",
-      "Thêm nước sôi vào chảo. Đun sôi lại, đậy nắp và giảm nhiệt xuống thấp.",
-      "Nấu khoảng 15 đến 20 phút, cho đến khi nước hoàn toàn bị hút hết và bulghur mềm nhưng vẫn có độ dẻo.",
-      "Khi bulgh或 đã chín, trộn thêm hành lá, cà rốt, rau mùi, tahini, nước cốt cà chua, nước mắm, mustard và tiêu. Dùng tay ẩm, nặn hỗn hợp bulghur thành 6 đến 8 chiếc burger.",
-      "Nấu các patty trong chảo có lớp dầu nhẹ ở nhiệt độ trung thấp trong khoảng 10 phút, lật burger một lần khi mặt ngoài trở nên giòn, hoặc nướng trên khay đã phủ dầu trong 20 phút ở nhiệt độ 375 °F (190 °C)."
+      "Đun sôi nước.",
+      "Trong lúc chờ nước sôi, dùng chảo đáy dày xào tỏi và bulgur với dầu ở lửa vừa lớn trong 2 phút, đảo thường xuyên.",
+      "Đổ nước sôi vào chảo. Khi nước sôi trở lại, đậy nắp và hạ lửa nhỏ.",
+      "Đun liu riu 15–20 phút đến khi bulgur hút hết nước, mềm nhưng vẫn hơi dai.",
+      "Trộn bulgur với hành lá, cà rốt, mùi tây, sốt mè tahini, cà chua cô đặc, nước tương, mù tạt và tiêu. Làm ẩm tay rồi nặn thành 6–8 miếng tròn dẹt.",
+      "Áp chảo trong chảo đáy dày có thoa ít dầu ở lửa vừa nhỏ khoảng 10 phút, lật một lần khi mặt dưới giòn. Hoặc xếp lên khay đã thoa dầu và nướng 20 phút ở 190 °C (375 °F)."
     ],
     "ingredientsVi": [
       "nước",
       "tỏi",
-      "bulghur",
+      "lúa mì bulgur",
       "dầu thực vật",
       "hành lá",
       "cà rốt",
@@ -4466,7 +4466,7 @@
     "reviewed": false
   },
   "recipe_0524": {
-    "nameVi": "Cappucino Mousse",
+    "nameVi": "Mousse cà phê cappuccino",
     "stepsVi": [
       "Kết hợp nước ép espresso, đường, sô cô la, muối và dầu sô cô la.",
       "Trộn nhẹ vào sữa béo đã đánh béo.",
@@ -4607,8 +4607,8 @@
     "stepsVi": [
       "Nhiệt dầu trong một cái chảo lớn ở nhiệt độ trung bình. Cho hành tây vào, xào nhẹ, đảo đều trong khoảng 15 phút, hoặc đến khi hành tây bắt đầu chuyển sang màu nâu. Không nướng ở nhiệt độ cao, vì lớp ngoài hành tây sẽ cháy nhanh hơn so với lớp trong chưa được mềm và ngọt.",
       "Khi hành tây đã mềm và chuyển sang màu nâu vàng nhạt, cho đường vào. Đảo đều cho đến khi đường tan và bắt đầu bốc bọt.",
-      "Khi hành tây chuyển sang màu nâu đậm hơn, tạo một khoảng trống ở giữa chảo. Rót nước mắm balsamic trực tiếp lên chảo nóng, rồi trộn đều vào hành tây.",
-      "Khi nước mắm đã giảm, để lại một lớp sệt trên hành tây, tắt lò bếp.",
+      "Khi hành tây chuyển màu nâu đậm, gạt hành sang hai bên. Rót giấm balsamic vào giữa chảo nóng rồi đảo đều với hành.",
+      "Khi giấm cô lại thành lớp sốt sánh bám quanh hành tây, tắt bếp.",
       "Trộn thêm muối và tiêu, và để hành tây nguội."
     ],
     "ingredientsVi": [
@@ -4662,7 +4662,7 @@
       "bơ thực vật hoặc bơ",
       "hương liệu vani",
       "bột mì",
-      "carrot xay",
+      "cà rốt bào",
       "bơ thực vật hoặc bơ",
       "đường nâu",
       "quế",
@@ -4688,7 +4688,7 @@
     "ingredientsVi": [
       "dầu thực vật",
       "bột mì",
-      "baking soda",
+      "muối nở",
       "đường",
       "trứng",
       "muối",
@@ -4894,7 +4894,7 @@
     "reviewed": false
   },
   "recipe_0582": {
-    "nameVi": "Cheese Crisps",
+    "nameVi": "Phô mai nướng giòn",
     "stepsVi": [
       "Nhiệt độ lò nướng ở 150°C (300°F).",
       "Trong một chiếc bát lớn, trộn margarine và phô mai cheddar.",
@@ -5029,12 +5029,12 @@
     "ingredientsVi": [
       "mù tạt Dijon",
       "bơ",
-      "dried sage",
+      "xô thơm khô",
       "nước ép táo",
-      "shredded sharp cheddar cheese",
+      "phô mai cheddar vị đậm bào sợi",
       "tiêu",
-      "package cream cheese",
-      "1 loaf french bread"
+      "gói phô mai kem",
+      "1 ổ bánh mì Pháp"
     ],
     "reviewed": false
   },
@@ -5137,7 +5137,7 @@
     "reviewed": false
   },
   "recipe_0606": {
-    "nameVi": "Cherry Brownies",
+    "nameVi": "Bánh brownie anh đào",
     "stepsVi": [
       "Nấu margarine trong chảo ở nhiệt độ vừa thấp, sau đó trộn thêm cacao.",
       "Thêm đường, muối và trứng. Trộn đều rồi cho bột mì vào trộn đều.",
@@ -5313,7 +5313,7 @@
   "recipe_0620": {
     "nameVi": "Bánh empanada gà và ngô",
     "stepsVi": [
-      "Trong một chảo lớn, đun nóng dầu và làm vàng nhẹ洋葱.",
+      "Trong một chảo lớn, đun nóng dầu và làm vàng nhẹ hành tây.",
       "Thêm ớt, ớt xay, ngô và oregano. Nấu 5 phút ở nhiệt độ vừa phải hoặc cho đến khi phần lỏng hầu như đã bay hơi.",
       "Lấy ra khỏi lò; trộn thêm gà và phô mai, nêm cho vừa miệng và để lạnh.",
       "Mở gói bánh crescent thành hai mảnh có lỗ.",
@@ -5428,7 +5428,7 @@
   "recipe_0632": {
     "nameVi": "Gà Cacciatore",
     "stepsVi": [
-      "Đặt洋葱 và gà vào nồi nấu chậm dung tích 3,5 quart (3,5 L).",
+      "Đặt hành tây và gà vào nồi nấu chậm dung tích 3,5 quart (3,5 L).",
       "Kết hợp các nguyên liệu còn lại trong một bát. Trộn đều.",
       "Rót lên gà và phủ kín gà.",
       "Nấu ở nhiệt độ thấp trong khoảng 6–8 giờ hoặc ở nhiệt độ cao trong khoảng 3–4 giờ.",
@@ -5436,7 +5436,7 @@
     ],
     "ingredientsVi": [
       "1 1/2 cốc (360 ml)",
-      "3 lbs (1350 g)",
+      "thịt gà bỏ da",
       "một hộp dâu tây với nước",
       "một hộp bột dâu",
       "một hộp nấm vụn",
@@ -6127,7 +6127,7 @@
       "đường",
       "ca cao",
       "1 quả trứng đánh béo",
-      "crumbs graham wafer",
+      "vụn bánh quy graham",
       "hạt óc chó xắt nhỏ",
       "dừa",
       "bơ lạt",
@@ -6574,7 +6574,7 @@
     "reviewed": false
   },
   "recipe_0736": {
-    "nameVi": "Fudge Chocolate",
+    "nameVi": "Kẹo mềm sô cô la",
     "stepsVi": [
       "Làm lớp giấy bạc dán vào một khay vuông 9 inch (23 cm) hoặc khay 13-by-9 inch (33 by 23 cm) sao cho giấy bạc vượt ra ngoài các cạnh của khay; bôi bơ lên giấy bạc.",
       "Trong một nồi lớn, trộn đường, bơ và sữa đặc. Đun sôi ở nhiệt độ trung bình, khuấy liên tục.",
@@ -6619,7 +6619,7 @@
     "reviewed": false
   },
   "recipe_0742": {
-    "nameVi": "Mousse Chocolate",
+    "nameVi": "Mousse sô cô la",
     "stepsVi": [
       "Nấu chảy chocolate trong một chiếc nồi hai lớp.",
       "Phân tách các quả trứng.",
@@ -6668,7 +6668,7 @@
       "dầu ăn (dầu đỏ nguyên chất)",
       "dừa nạo",
       "hạt chocolate",
-      "tofu",
+      "đậu hũ",
       "chiết xuất vani",
       "bơ thực vật",
       "bột cacao hoặc bột carob",
@@ -7140,7 +7140,7 @@
     "reviewed": false
   },
   "recipe_0782": {
-    "nameVi": "Cincinnati-Style Chili",
+    "nameVi": "Thịt hầm ớt kiểu Cincinnati",
     "stepsVi": [
       "Nghiền thịt bò sống vào nước lạnh.",
       "Thêm các nguyên liệu và gia vị còn lại. Trộn đều, vỡ thịt trước khi nấu.",
@@ -7259,7 +7259,7 @@
     "reviewed": false
   },
   "recipe_0799": {
-    "nameVi": "Cocoa Mix",
+    "nameVi": "Hỗn hợp bột ca cao",
     "stepsVi": [
       "Kết hợp tất cả các nguyên liệu.",
       "Trộn đều.",
@@ -7367,24 +7367,24 @@
     "reviewed": false
   },
   "recipe_0808": {
-    "nameVi": "Cá cod nướng bột dừa",
+    "nameVi": "Cá tuyết nướng phủ dừa",
     "stepsVi": [
-      "Trong một bát, trộn nước cốt dừa, nước mắm, dầu hạt hướng dương, ớt băm, gừng và đường đen.",
-      "Ngâm thịt cá cod trong hỗn hợp này trong 15 phút.",
-      "Đặt các miếng cá lên khay nướng đã được xả dầu.",
-      "Nướng ở nhiệt độ 350°F trong 15 phút hoặc đến khi cá bắt đầu rụng.",
-      "Trang trí bằng đường dừa và rau mùi tươi."
+      "Trộn nước cốt dừa, nước tương, dầu mè, ớt khô, gừng và tiêu trong tô.",
+      "Ướp cá tuyết với hỗn hợp này trong 15 phút.",
+      "Xếp cá lên khay nướng đã thoa dầu.",
+      "Nướng ở 175 °C (350 °F) trong 15 phút hoặc đến khi thịt cá dễ tách thành từng thớ.",
+      "Rắc dừa bào và lá bạc hà tươi lên trên."
     ],
     "ingredientsVi": [
       "nước cốt dừa",
-      "nước mắm giảm natri",
+      "nước tương ít muối",
       "dầu mè",
       "ớt đỏ khô nghiền",
-      "gừng",
+      "gừng băm",
       "tiêu đen",
-      "thịt cá cod",
-      "rau mùi băm",
-      "đường dừa"
+      "phi lê cá tuyết",
+      "lá bạc hà thái nhỏ",
+      "dừa bào rang sơ"
     ],
     "reviewed": false
   },
@@ -7608,7 +7608,7 @@
     "reviewed": false
   },
   "recipe_0832": {
-    "nameVi": "Coleslaw II",
+    "nameVi": "Salad bắp cải II",
     "stepsVi": [
       "Trộn rau bắp với một ít muối kosher. Đặt vào rổ lọc trong một chiếc bát và để ở nhiệt độ phòng trong 2 giờ.",
       "Rửa rau bắp và rửa sạch bằng nước sạch. Cho vào máy xay rau để làm khô cho đến khi tương đối khô.",
@@ -7872,7 +7872,7 @@
     "reviewed": false
   },
   "recipe_0859": {
-    "nameVi": "Cornbread I",
+    "nameVi": "Bánh mì ngô I",
     "stepsVi": [
       "Nhiệt độ lò 425 °F (218 °C). Dùng dầu mỡ để bôi đều một chiếc khuôn nướng 8 inch (20 cm).",
       "Trộn bột ngô, bột mì, baking powder, muối và đường vào một chiếc bát trộn lớn.",
@@ -7898,7 +7898,7 @@
     "reviewed": false
   },
   "recipe_0860": {
-    "nameVi": "Cornbread II",
+    "nameVi": "Bánh mì ngô II",
     "stepsVi": [
       "Nhiệt độ lò 400°F (205°C). Dùng dầu để bôi đều một chiếc khuôn nướng có kích thước 20 cm (7.9 in).",
       "Trộn bột ngô với sữa/nước cốt cam, để yên trong 10 phút.",
@@ -8184,7 +8184,7 @@
     ],
     "ingredientsVi": [
       "mango tươi",
-      "tomato non",
+      "cà chua mận thái hạt lựu nhỏ",
       "ớt đỏ ngọt",
       "dầu limon tươi",
       "rau mùi tươi",
@@ -8362,7 +8362,7 @@
     "reviewed": false
   },
   "recipe_0901": {
-    "nameVi": "Cheesecake Creme Brulee",
+    "nameVi": "Bánh phô mai phủ đường khò",
     "stepsVi": [
       "Nhiệt độ lò 325°F (160°C).",
       "Trong một chiếc bát, trộn các mảnh bánh vani, bơ và đường nâu cho đến khi đều nhau.",
@@ -8514,7 +8514,7 @@
     "reviewed": false
   },
   "recipe_0930": {
-    "nameVi": "Cuban Picadillo",
+    "nameVi": "Thịt băm kiểu Cuba (Picadillo)",
     "stepsVi": [
       "Trong một chảo lớn, xào thịt bò trong 2 thìa dầu ô liu ở nhiệt độ cao; vớt ra và giữ lại.",
       "Trong chảo cùng, xào nhẹ củ cải, hành xanh và hành tây trong dầu còn lại.",
@@ -8558,7 +8558,7 @@
     "reviewed": false
   },
   "recipe_0940": {
-    "nameVi": "Cupcakes (Plain)",
+    "nameVi": "Bánh cupcake cơ bản",
     "stepsVi": [
       "Nướng lò ở mức nhiệt Gas mark 5.",
       "Đặt 15 khuôn cupcake lên một đĩa nướng, hoặc đặt vào khuôn bánh muffin/cupcake nếu bạn có.",
@@ -8729,12 +8729,12 @@
     "stepsVi": [
       "Cắt khoai lang thành những miếng nhỏ đủ để ăn.",
       "Nóng dầu và chiên khoai lang ở nhiệt độ 350°F (175°C) cho đến khi chuyển màu nâu.",
-      "Trộn nước, đường và nước mắm vào nồi. Đặt nồi lên lửa nhỏ.",
+      "Cho nước, đường và nước tương vào nồi, khuấy đều rồi đun nhỏ lửa.",
       "Khi chất lỏng trở nên dẻo, tắt bếp và cho khoai lang chiên vào. Trộn nhanh khoai lang với hỗn hợp đường dẻo.",
       "Rắc các loại hạt điều lên khoai lang đã được phủ."
     ],
     "ingredientsVi": [
-      "khoai lang japonia",
+      "khoai lang Nhật",
       "đường",
       "nước tương",
       "nước",
@@ -8775,7 +8775,7 @@
     "stepsVi": [
       "Nấu bơ nhẹ.",
       "Thêm cải và trộn đều.",
-      "Thêm nước mắm, đường và muối.",
+      "Thêm giấm, đường và muối.",
       "Đun nhỏ lửa trong khoảng 2–3 giờ."
     ],
     "ingredientsVi": [
@@ -8868,31 +8868,31 @@
     "reviewed": false
   },
   "recipe_0972": {
-    "nameVi": "Pizza đế sâu",
+    "nameVi": "Pizza đế dày (Deep Dish Pizza)",
     "stepsVi": [
-      "Trong mot bo tron hoac bo tron dau, tron yeu va 3/4 cup (185 ml/6.3 US fl oz) nuoc nong. Cho nguoi nay chua mot thoi gian de hoat hoat yeu.",
-      "Tron vao 1 cup (140 g/4.9 oz) flour, dau olive, duong, muoi de duoc mot bo tron suot. Them flour va nuoc con lai. Tron den khi duoc mot dau co muc nang nho. Them nuoc hoac flour them de chinh sua muc nang. Tron dau den khi no co the phan nhan khi duoc cap.",
-      "Cho dau nay nhan trong mot noi nong trong mot bo da da duoc xep, den khi nho hai lan. Cap xuong dau trong bo.",
-      "Chuyen dau vao mot mat phang da duoc xep. Tron hoac dang dau de duoc hinh dang cua mot bo tron va tao mot canh tren canh cua bo tron. Tron dau nhanh hon de duoc dau deu va nhanh hon de duoc dau truyen thong va nhanh hon.",
-      "Nung nong lanh o 425 °F (218 °C).",
-      "Phan phat nha may pizza tren dau, khong phai canh canh. Them cac nha may tuong (pepperoni, sausage, green pepper, etc.). Phan phat che che mozzarella cuon deu tren pizza, khong phai canh canh. Neu can, phan phat che che parmesan va romano cuon deu tren cac nha may.",
-      "Nung pizza tren mot truc cua lanh da nung trong 25–30 phut hoac den khi canh va che che co mau nho. Neu pizza bao nong tren canh canh va khong tren trong, chon canh voi thep de phan nong. Doi nay khong xay ra ngoai truong hop cua pizza co duong kinh 40 cm (16 in) hoac lon hon.",
-      "Khi truoc ra tu lanh, cat thanh khoang 8 phan tam giac, hinh tron de duoc duoc. Mot cai cat pizza co the lam nay deu."
+      "Hòa men với ¾ cốc (185 ml) nước ấm trong tô hoặc âu của máy trộn bột. Để vài phút cho men hoạt động.",
+      "Cho 1 cốc (140 g) bột mì, dầu ô liu, đường và muối vào, trộn đến khi mịn. Thêm phần bột mì và nước còn lại, trộn thành khối hơi dính tay. Điều chỉnh lượng nước hoặc bột nếu cần. Nhồi đến khi ấn nhẹ vào bột thấy bột đàn hồi.",
+      "Cho bột vào tô đã thoa dầu, ủ ở nơi ấm đến khi nở gấp đôi. Dùng tay ấn cho bột xẹp xuống ngay trong tô.",
+      "Đặt bột lên mặt phẳng đã rắc bột áo. Cán hoặc dàn bột vừa khuôn, ép mép bột lên thành khuôn để tạo viền. Cán dày cho pizza đế dày hoặc cán mỏng hơn nếu thích đế giòn kiểu truyền thống.",
+      "Làm nóng lò ở 218 °C (425 °F).",
+      "Phết sốt pizza lên mặt bột, chừa phần viền. Thêm nhân tùy thích như pepperoni, xúc xích hoặc ớt chuông xanh. Rắc đều mozzarella lên phần nhân, tránh phần viền. Có thể rắc thêm Parmesan và Romano.",
+      "Đặt khuôn lên vỉ trong lò đã làm nóng. Nướng 25–30 phút hoặc đến khi viền bánh và phô mai hơi vàng. Nếu viền đã vàng mà giữa bánh vẫn chưa vàng, che viền bằng giấy bạc để tránh cháy. Trường hợp này thường chỉ gặp ở bánh có đường kính từ 40 cm trở lên.",
+      "Lấy bánh ra khỏi lò và cắt thành khoảng 8 miếng hình tam giác. Dùng dao lăn cắt pizza sẽ dễ hơn."
     ],
     "ingredientsVi": [
-      "menh gia (co the su dung nha yeu nhanh)",
-      "nuoc nong (ve khoang 90 °f)",
+      "men khô hoạt tính hoặc men nở nhanh",
+      "nước ấm khoảng 32 °C",
       "bột mì",
       "dầu ô liu",
-      "đường",
+      "đường trắng",
       "muối",
-      "flour them",
-      "~1 cup (250 ml/8.5 us fl oz) nuoc nong",
-      "bột ngô xay",
-      "1 hoac nhieu (170–225 g/6.0–7.9 oz) can(s) cua nha may hoac nha may pizza sauce",
+      "bột mì bổ sung",
+      "nước ấm",
+      "bột ngô xay thô (không bắt buộc)",
+      "sốt pizza làm sẵn hoặc tự nấu",
       "phô mai mozzarella bào sợi",
-      "che che romano cuon",
-      "phô mai Parmesan bào"
+      "phô mai Romano bào (không bắt buộc)",
+      "phô mai Parmesan bào (không bắt buộc)"
     ],
     "reviewed": false
   },
@@ -9434,7 +9434,7 @@
     "reviewed": false
   },
   "recipe_1024": {
-    "nameVi": "Dry Rub",
+    "nameVi": "Hỗn hợp gia vị ướp khô",
     "stepsVi": [
       "Kết hợp các nguyên liệu vào túi Zip-Lock, xáo kỹ.",
       "Lưu trữ trong hộp kín."
@@ -9566,19 +9566,19 @@
     ],
     "ingredientsVi": [
       "thịt xông khói",
-      "lean ground beef",
+      "thịt bò nạc xay",
       "hành tây",
-      "pork and beans",
-      "lima beans",
-      "pinto beans",
-      "red beans",
-      "butter beans",
+      "đậu hầm thịt heo",
+      "đậu lima",
+      "đậu pinto",
+      "đậu đỏ",
+      "đậu bơ",
       "tương cà",
       "đường nâu",
       "bột mù tạt",
       "mật rỉ đường",
       "sốt Worcestershire",
-      "liquid smoke"
+      "hương khói lỏng"
     ],
     "reviewed": false
   },
@@ -9779,7 +9779,7 @@
     "nameVi": "Cơm trứng",
     "stepsVi": [
       "Nấu chín gạo và để một bên.",
-      "Xào洋葱 và ớt xanh trong chảo cùng nhau ở nhiệt độ trung bình.",
+      "Xào hành tây và ớt xanh trong chảo cùng nhau ở nhiệt độ trung bình.",
       "Thêm paste gừng và paste tỏi.",
       "Thêm gạo, và trộn đều tất cả.",
       "Thêm muối và bột gia vị.",
@@ -10068,7 +10068,7 @@
     "reviewed": false
   },
   "recipe_1135": {
-    "nameVi": "Brownies Espresso",
+    "nameVi": "Bánh brownie cà phê espresso",
     "stepsVi": [
       "Nướng lò ở nhiệt độ 180°C (356°F). Dùng giấy nướng phủ kín một chiếc khuôn nướng có kích thước 33 x 23 cm (13 x 9 inch).",
       "Nấu chảy chocolate trong lò vi sóng theo từng đợt 30 giây. Để nguội nhẹ.",
@@ -10527,7 +10527,7 @@
       "bơ thực vật",
       "syrup",
       "đường",
-      "quick rolled oats (not porridge oats)"
+      "yến mạch cán dẹt nấu nhanh (không dùng loại nấu cháo)"
     ],
     "reviewed": false
   },
@@ -11278,26 +11278,26 @@
     "reviewed": false
   },
   "recipe_1318": {
-    "nameVi": "Sườn cốt lết heo với tỏi và nấm đen",
+    "nameVi": "Sườn cốt lết sốt nấm và tỏi",
     "stepsVi": [
-      "Đun sôi nước gà trong một cái nồi nhỏ. Cho nấm khô vào, đun nhỏ lửa khoảng 10 phút.",
-      "Trong một chiếc bát nhỏ, trộn đều nước cốt chanh, nước mắm, mật ong và lá ớt. Đặt một bên.",
-      "Nhiệt dầu ngô trong một cái chảo chống dính lớn ở lửa vừa. Cho thịt lợn vào, xào khoảng 2 phút mỗi mặt. Cho tỏi và gừng vào; xào và đảo đều cho thơm.",
-      "Thêm hỗn hợp nước mắm vào, đun sôi. Giảm lửa nhỏ, đun khoảng 5 phút, không đậy nắp.",
-      "Dùng thìa có lỗ để lấy nấm ra khỏi chảo, cắt thành những miếng mỏng. Trộn nấm và nước gà vào chảo cùng với thịt lợn, đun nhỏ lửa, không đậy nắp cho đến khi nước sốt giảm khoảng 1/3 và thịt lợn chín hoàn toàn.",
-      "Để phục vụ, đặt thịt lợ từng miếng lên đĩa, rưới nước sốt nấm lên trên."
+      "Đun sôi nước dùng trong nồi nhỏ. Cho nấm khô vào, đun liu riu khoảng 10 phút.",
+      "Trộn giấm, nước tương, mật ong và ớt khô trong bát nhỏ rồi để riêng.",
+      "Đun nóng dầu mè trong chảo chống dính lớn ở lửa vừa. Áp chảo sườn khoảng 2 phút mỗi mặt cho vàng. Thêm tỏi và gừng, đảo đến khi thơm.",
+      "Đổ hỗn hợp nước tương vào, đun sôi. Hạ lửa nhỏ, đun thêm 5 phút, không đậy nắp.",
+      "Dùng muôi thủng vớt nấm ra, thái sợi mỏng. Cho nấm và nước dùng vào chảo sườn. Đun nhỏ lửa, không đậy nắp, đến khi nước sốt cạn bớt khoảng ⅓ và sườn chín hẳn.",
+      "Gắp sườn ra đĩa và rưới sốt nấm lên trên."
     ],
     "ingredientsVi": [
       "nước dùng heo",
-      "nấm chanh khô",
-      "giấm rượu gạo",
+      "nấm kèn đen khô",
+      "giấm gạo",
       "nước tương",
       "mật ong",
-      "lá ớt",
+      "ớt khô nghiền",
       "dầu mè",
-      "tỏi",
-      "gừng tươi xay nhuyễn",
-      "4 miếng thịt lợn không xương"
+      "tỏi băm",
+      "gừng tươi băm",
+      "sườn cốt lết rút xương dày khoảng 1,3 cm"
     ],
     "reviewed": false
   },
@@ -11953,7 +11953,7 @@
     "reviewed": false
   },
   "recipe_1387": {
-    "nameVi": "Grape Lassi",
+    "nameVi": "Lassi nho",
     "stepsVi": [
       "Trộn nho đen, đường, sữa chua, sữa và muối vào máy xay cho đến khi mịn.",
       "Nghiền nhỏ các viên đá, chia thành 4 phần, rồi chia đều vào 4 ly.",
@@ -12687,7 +12687,7 @@
       "heinz sweet relish",
       "heinz apple cider vinegar",
       "đường",
-      "jarred minced garlic",
+      "tỏi băm đóng lọ",
       "muối",
       "tiêu"
     ],
@@ -12698,7 +12698,7 @@
     "stepsVi": [
       "Nhiệt độ lò 500°F.",
       "Trộn sữa, muối và đường. Trộn từ từ bột mì vào. Trộn thêm trứng vào.",
-      "Đối với mỗi chiếc bánh mì, làm nóng 2 thìa canh bơ trong chảo. Rót khoảng 1¼ cốc hỗn hợp vào bơ đã nóng. Trong lúc đang nướng, thu拢 hỗn hợp ở một số chỗ để tạo thành các dải cao.",
+      "Với mỗi chiếc bánh kếp, đun chảy 2 thìa canh bơ trong chảo. Rót khoảng 1¼ cốc bột vào chảo. Khi chiên, gom bột ở vài chỗ để tạo những đường gờ trên mặt bánh.",
       "Khi hỗn hợp có độ đặc giống như trứng nướng vừa phải, cho vào lò nướng trong 5 phút.",
       "Lấy ra khỏi lò; lật bánh mì trong chảo; đặt lại vào lò nướng thêm 2,5 phút.",
       "Lấy ra khỏi lò; thêm một lượng lớn nước cốt chanh và một lượng nhỏ nước dừa. Cuộn bánh mì thành hình que. Thêm nước cốt chanh, nước dừa và đường bột theo thứ tự đó. Ăn."
@@ -13255,7 +13255,7 @@
       "Lắc từ từ dầu hướng dương vào hỗn hợp để tạo thành một loại nước sốt mịn."
     ],
     "ingredientsVi": [
-      "dijon-style mustard",
+      "mù tạt Dijon",
       "mật ong",
       "nước cốt chanh vàng",
       "muối",
@@ -13265,7 +13265,7 @@
     "reviewed": false
   },
   "recipe_1565": {
-    "nameVi": "Honey Taffy",
+    "nameVi": "Kẹo kéo mật ong",
     "stepsVi": [
       "Trong một nồi nấu dày 3–4 quart (2,8–3,8 lít), trộn đều đường, muối và bột ngô cho đều nhau.",
       "Sử dụng thìa gỗ hoặc thìa kim loại, trộn thêm mật ong và nước. Đặt nồi lên bếp ở nhiệt độ trung bình đến cao và khuấy liên tục cho đến khi hết đường.",
@@ -13310,7 +13310,7 @@
     "reviewed": false
   },
   "recipe_1572": {
-    "nameVi": "Canh cay chua",
+    "nameVi": "Canh chua cay",
     "stepsVi": [
       "Đun nước dùng gà đến mức sôi nhẹ trong nồi nấu 2 quart.",
       "Thêm dầu đậu nành, thịt xé nhỏ, nấm và dầu ớt tỏi. Đun sôi nhẹ trong 5 phút.",
@@ -13794,7 +13794,7 @@
       "Nấu tất cả trong 20 phút ở nhiệt độ trung bình."
     ],
     "ingredientsVi": [
-      "lentils",
+      "đậu lăng",
       "đậu thận",
       "hành tây",
       "cà chua",
@@ -13904,7 +13904,7 @@
   "recipe_1644": {
     "nameVi": "Inguday Tibs (Món nấm Ethiopia nướng nhanh)",
     "stepsVi": [
-      "Nóng dầu ô liu trong một chảo lớn hoặc chảo wok ở nhiệt độ trung bình. Cho thêm洋葱 đã cắt mỏng và xào cho đến khi chúng trở nên trong suốt.",
+      "Nóng dầu ô liu trong một chảo lớn hoặc chảo wok ở nhiệt độ trung bình. Cho thêm hành tây đã cắt mỏng và xào cho đến khi chúng trở nên trong suốt.",
       "Trộn thêm tỏi băm và gừng xay, nấu thêm một phút cho đến khi có mùi thơm.",
       "Thêm hỗn hợp gia vị berbere, trái ớt, cumin, tràm, ớt cay, muối và tiêu. Trộn đều để phủ lớp gia vị lên onion, tỏi và gừng.",
       "Cho nấm đã cắt miếng vào chảo và đảo đều để kết hợp với hỗn hợp gia vị. Nấu khoảng 5–7 phút, hoặc cho đến khi nấm mềm và có màu nâu nhẹ.",
@@ -15209,12 +15209,12 @@
     ],
     "ingredientsVi": [
       "kataifi pastry",
-      "ghee or melted butter",
+      "bơ ghee hoặc bơ đun chảy",
       "đường",
       "nước",
       "nước cốt chanh vàng",
       "ashta (similar to clotted cream)",
-      "crushed pistachios or almonds for garnish"
+      "hạt dẻ cười hoặc hạnh nhân đập dập để trang trí"
     ],
     "reviewed": false
   },
@@ -15359,17 +15359,17 @@
     "reviewed": false
   },
   "recipe_1825": {
-    "nameVi": "Thịt cừu Shawarma",
+    "nameVi": "Thịt cừu nướng kiểu Shawarma",
     "stepsVi": [
-      "Cắt thịt cừu thành những miếng lớn khoảng 4 cm.",
-      "Trộn gừng gai, đinh hương, hương cardamom, củ gừng, tiêu đen, tiêu cay, trái chanh và nước mắm vào một chiếc đĩa nhỏ, rót lên thịt.",
-      "Ngâm trong ít nhất 2 giờ hoặc lâu hơn.",
-      "Nướng củ cải với một ít gừng trong vài phút.",
-      "Rót thịt ra, thấm khô, rồi nướng cho đến khi chuyển sang màu nâu vàng.",
-      "Dùng bánh pita, cà tím, củ cải tươi, tabbouleh, tzatziki, rau lá và nước sốt cay để ăn."
+      "Cắt thịt cừu thành miếng lớn khoảng 4 cm.",
+      "Trộn nhục đậu khấu, quế, bạch đậu khấu, tỏi, tiêu đen, ớt cayenne, chanh vàng và giấm trong bát nhỏ rồi rưới lên thịt.",
+      "Ướp ít nhất 2 giờ.",
+      "Nướng hành tây với ít tỏi trong vài phút.",
+      "Để thịt ráo, thấm khô rồi nướng đến khi vàng nâu.",
+      "Dùng với bánh pita, cà chua, hành tây sống, salad tabbouleh, sốt tzatziki, xà lách và tương ớt."
     ],
     "ingredientsVi": [
-      "Cánh lợn hoặc phần thịt mềm khác",
+      "đùi cừu hoặc phần thịt cừu mềm khác",
       "nhục đậu khấu",
       "quế",
       "bạch đậu khấu",
@@ -15378,7 +15378,7 @@
       "ớt cayenne",
       "chanh vàng",
       "giấm",
-      "hành tây"
+      "hành tây thái lát"
     ],
     "reviewed": false
   },
@@ -16235,7 +16235,7 @@
     "nameVi": "Lumanda (Đậu bắp hầm kiểu Zambia)",
     "stepsVi": [
       "Trong một nồi lớn, đun dầu thực vật ở nhiệt độ trung bình.",
-      "Thêm洋葱 đã cắt nhỏ, gừng băm và ớt cay đã cắt nhỏ vào nồi. Xào cho đến khi洋葱 mềm và trong suốt.",
+      "Thêm hành tây đã cắt nhỏ, gừng băm và ớt cay đã cắt nhỏ vào nồi. Xào cho đến khi hành tây mềm và trong suốt.",
       "Trộn thêm đậu nành xay, cumin xay, curcumin xay và coriander xay. Nấu trong khoảng 1-2 phút để giải phóng hương vị của các loại gia vị.",
       "Thêm okra đã cắt lát và dứa đã cắt nhỏ vào nồi. Trộn đều để kết hợp các loại rau với hỗn hợp gia vị.",
       "Thêm muối theo khẩu vị. Điều chỉnh hương vị theo sở thích của bạn.",
@@ -16379,7 +16379,7 @@
     "reviewed": false
   },
   "recipe_1935": {
-    "nameVi": "Macaroni and Cheese I",
+    "nameVi": "Nui phô mai I",
     "stepsVi": [
       "Làm hỗn hợp roux bằng bơ và bột mì.",
       "Thêm sữa đã đun nóng, trộn đều cho đến khi mịn để hoàn thành nước sốt trắng.",
@@ -16553,7 +16553,7 @@
     "reviewed": false
   },
   "recipe_1975": {
-    "nameVi": "Manhattan Clam Chowder I",
+    "nameVi": "Súp nghêu kiểu Manhattan I",
     "stepsVi": [
       "Lấy phần giữa của các quả cà chua. Loại bỏ phần trắng và hạt; phần thịt của cà chua sẽ được sử dụng. Với cà chua đóng chai, một chiếc rổ lọc sẽ hữu ích.",
       "Cắt tất cả các nguyên liệu không phải là clams thành kích thước tương đương với clams.",
@@ -16561,9 +16561,9 @@
       "Nấu chowder mà không cần đun sôi, cho đến khi celery bắt đầu mềm."
     ],
     "ingredientsVi": [
-      "canned potatoes",
-      "canned tomatoes in juice",
-      "canned chopped clams",
+      "khoai tây đóng hộp",
+      "cà chua đóng hộp ngâm nước cà chua",
+      "thịt nghêu băm đóng hộp",
       "cần tây"
     ],
     "reviewed": false
@@ -16786,7 +16786,7 @@
       "một vài giọt hương hạnh nhân",
       "đường",
       "nước",
-      "no-cook pectin",
+      "pectin không cần nấu",
       "kem sữa dùng để đánh bông",
       "marzipan",
       "marzipan",
@@ -16799,7 +16799,7 @@
     "reviewed": false
   },
   "recipe_2001": {
-    "nameVi": "Marzipan Muffins",
+    "nameVi": "Bánh muffin hạnh nhân marzipan",
     "stepsVi": [
       "Cắt nhỏ marzipan hoặc nặn bằng đũa. Trộn đều với bơ, sữa và trứng.",
       "Trộn các nguyên liệu khô còn lại. Cho vào hỗn hợp bơ và trứng, trộn đều để tạo thành bột mịn. Nếu bột quá khô, thêm một ít sữa nữa.",
@@ -16813,9 +16813,9 @@
       "sữa",
       "bột mì",
       "đường",
-      "fine oatmeal",
+      "yến mạch xay mịn",
       "muối nở",
-      "2 bags of vanilla sugar"
+      "2 gói đường vani"
     ],
     "reviewed": false
   },
@@ -16865,7 +16865,7 @@
     "reviewed": false
   },
   "recipe_2009": {
-    "nameVi": "Mascarpone Mac 'n Cheese",
+    "nameVi": "Nui phô mai mascarpone",
     "stepsVi": [
       "Nấu bơ trong nồi lớn ở nhiệt độ trung bình. Trộn thêm bột mì và nấu cho đến khi đạt màu nâu nhạt.",
       "Thêm các nguyên liệu còn lại ngoại trừ macaroni và sữa đặc đánh béo. Nấu sôi cho đến khi giảm còn một nửa. Dừng lửa và nhẹ nhàng trộn vào sữa đặc.",
@@ -16944,7 +16944,7 @@
     "reviewed": false
   },
   "recipe_2031": {
-    "nameVi": "Mead",
+    "nameVi": "Rượu mật ong",
     "stepsVi": [
       "Khử trùng toàn bộ dụng cụ (xem ghi chú).",
       "Nếu muốn, tạo một vi sinh khởi động bằng cách trộn nước ép trái cây và nấm men. Đổ vào một bình 1 quart được lắp đậy bằng nút cao su và van khí. Đặt ở nhiệt độ phòng, tránh ánh nắng trực tiếp, trong khoảng 1–2 ngày cho đến khi hỗn hợp bắt đầu bọt sủi. Vi sinh khởi động này sẽ giúp quá trình lên men dưới đây diễn ra mạnh mẽ và có thể ngăn chặn việc mead không lên men được.",
@@ -16973,7 +16973,7 @@
     "nameVi": "Thịt và khoai tây trong nước dùng (Niku Jaga)",
     "stepsVi": [
       "Cắt khoai tây thành miếng nhỏ đủ ăn. Đặt riêng ra để ngâm trong nước lạnh.",
-      "Trộn mirin, nước mắm, đường, gừng và thịt bò vào nồi. Đun nhẹ trong khoảng 2–3 phút.",
+      "Cho rượu mirin, nước tương, đường, gừng và thịt bò vào nồi. Đun sôi nhẹ trong 2–3 phút.",
       "Lấy thịt bò ra khỏi nồi. Cho khoai tây, hành đã cắt và nước vào nồi. Đun sôi.",
       "Đun nhỏ lửa, không đậy nắp, cho đến khi nước dùng giảm còn khoảng 1/3 thể tích ban đầu.",
       "Đưa thịt bò trở lại nồi, cho thêm sợi noodles shirata, đun nhỏ khoảng 5 phút.",
@@ -17152,7 +17152,7 @@
     "reviewed": false
   },
   "recipe_2043": {
-    "nameVi": "Meatloaf IV",
+    "nameVi": "Thịt xay nướng khuôn IV",
     "stepsVi": [
       "Nhiệt độ lò 325°F.",
       "Trộn trứng đánh béo, sữa, nước sốt, củ cải, phô mai parmesan xay, hương thảo tươi, tiêu và muối, sau đó thêm các miếng bánh mì đã cắt nhỏ.",
@@ -17181,7 +17181,7 @@
     "reviewed": false
   },
   "recipe_2044": {
-    "nameVi": "Meatloaf V",
+    "nameVi": "Thịt xay nướng khuôn V",
     "stepsVi": [
       "Nhiệt độ lò ở 180°C (350°F).",
       "Rửa sạch đậu nành hoặc đậu trắng, giữ lại nước. Nghiền đậu hoặc đậu thành bột.",
@@ -17492,10 +17492,10 @@
     ],
     "ingredientsVi": [
       "tequila",
-      "mesquite honey",
-      "liquid mesquite smoke",
+      "mật ong hoa mesquite",
+      "hương khói gỗ mesquite dạng lỏng",
       "nước cốt chanh xanh mới vắt",
-      "1 habanero chile",
+      "1 quả ớt habanero",
       "muối",
       "tiêu đen"
     ],
@@ -17949,7 +17949,7 @@
     "reviewed": false
   },
   "recipe_2128": {
-    "nameVi": "Mocha Buttercream",
+    "nameVi": "Kem bơ mocha",
     "stepsVi": [
       "Trộn bơ, đường bột, bột cacao, vanilia và cà phê vào một chiếc bát trung bình đến lớn, trộn từ từ cho đến khi tất cả đều ẩm.",
       "Trộn với máy đánh trứng ở tốc độ cao cho đến khi được đồng đều và béo nhẹ.",
@@ -18002,7 +18002,7 @@
     "reviewed": false
   },
   "recipe_2130": {
-    "nameVi": "Mocha Icing",
+    "nameVi": "Kem phủ mocha",
     "stepsVi": [
       "Một giờ trước khi nướng bánh, lấy bơ ra khỏi tủ lạnh để đạt nhiệt độ phòng.",
       "Trộn bơ thành hỗn hợp béo.",
@@ -18065,7 +18065,7 @@
   "recipe_2136": {
     "nameVi": "Mohingha (Bún cá kiểu Myanmar)",
     "stepsVi": [
-      "Trong một chiếc bát lớn, trộn dầu hướng dương, tỏi, bột nước mắm mohingha và nước cốt chanh trong 3 phút.",
+      "Cho dầu hướng dương, tỏi, bột súp và nước chanh vào tô lớn, trộn đều trong 3 phút.",
       "Trong một chiếc bát nhỏ, trộn nước sôi, ớt jalapeño đã gọt nhỏ và nước sốt trong 5 phút.",
       "Kết hợp hai hỗn hợp này, và tiếp tục trộn trong 2,5 phút.",
       "Thêm noodles gạo vào bát; đậy kín và chờ trong 10 phút.",
@@ -18075,7 +18075,7 @@
       "dầu hướng dương",
       "10 củ tỏi",
       "nước cốt chanh",
-      "bột nước mắm mohingha",
+      "bột súp Mohingha",
       "nước sôi",
       "củ ớt jalapeño",
       "tương cà",
@@ -18135,7 +18135,7 @@
       "bột ớt California (có thể dùng bất kỳ loại bột ớt nào)",
       "củ gừng bột mịn",
       "muối hạt (hoặc muối biển)",
-      "rau dill",
+      "rau thì là",
       "bột ớt paprika",
       "các loại hạt ớt đỏ xay (hoặc ớt cay)",
       "đường đen xay mịn tươi"
@@ -18167,7 +18167,7 @@
     "reviewed": false
   },
   "recipe_2156": {
-    "nameVi": "Mozzarella Sticks",
+    "nameVi": "Phô mai mozzarella que",
     "stepsVi": [
       "Nóng lò chiên đến 350°F (175°C).",
       "Cắt phô mai thành các đoạn có đường kính 1–3 cm.",
@@ -18436,7 +18436,7 @@
     "reviewed": false
   },
   "recipe_2181": {
-    "nameVi": "Mustard Dip",
+    "nameVi": "Sốt chấm mù tạt",
     "stepsVi": [
       "Trộn tất cả các nguyên liệu lại với nhau.",
       "Lưu trữ trong tủ lạnh trong khoảng vài ngày."
@@ -18444,7 +18444,7 @@
     "ingredientsVi": [
       "mù tạt Dijon",
       "sốt mayonnaise",
-      "commercially-prepared horseradish"
+      "cải ngựa chế biến sẵn"
     ],
     "reviewed": false
   },
@@ -18650,7 +18650,7 @@
     "reviewed": false
   },
   "recipe_2212": {
-    "nameVi": "Cheesecake New York",
+    "nameVi": "Bánh phô mai kiểu New York",
     "stepsVi": [
       "Dùng bơ để bôi đáy và các cạnh của nắp khuôn 10 inch.",
       "Nghiền nhỏ các loại bánh động vật thành bột mịn. Trộn với 3 thìa đường.",
@@ -18869,7 +18869,7 @@
       "mật ong",
       "đường",
       "bột mì",
-      "clove",
+      "đinh hương",
       "nhục đậu khấu",
       "bạch đậu khấu",
       "quế",
@@ -18945,7 +18945,7 @@
       "Giảm lửa và nấu trong 4–6 phút"
     ],
     "ingredientsVi": [
-      "oat bran",
+      "cám yến mạch",
       "nước",
       "muối"
     ],
@@ -19729,7 +19729,7 @@
     "reviewed": false
   },
   "recipe_2501": {
-    "nameVi": "Pancakes (Vegan)",
+    "nameVi": "Bánh kếp thuần chay",
     "stepsVi": [
       "Trộn tất cả các nguyên liệu khô: bột mì, bột nướng, đường và muối.",
       "Trộn sữa đậu nành vào các nguyên liệu khô.",
@@ -19867,7 +19867,7 @@
     "reviewed": false
   },
   "recipe_2509": {
-    "nameVi": "Papaya Lassi",
+    "nameVi": "Lassi đu đủ",
     "stepsVi": [
       "Đổ tất cả vào máy xay.",
       "Xay cho mịn."
@@ -20035,7 +20035,7 @@
       "Cho nguội. Dùng dao để tháo cạnh bánh trước khi lấy ra."
     ],
     "ingredientsVi": [
-      "hazelnuts",
+      "hạt phỉ",
       "chocolate ngọt hoặc chocolate đắng",
       "bơ không muối",
       "bột khoai hoặc bột gạo",
@@ -20384,7 +20384,7 @@
       "Nấu chảy bơ trong chảo hoặc nồi.",
       "Xào rau răm và ổn.",
       "Thêm thịt gà và nấm, xào ở lửa nhỏ trong 5 phút.",
-      "Trộn (trong một bát riêng) bột ngọt, nước mắm và nước dùng; từ từ pha vào hỗn hợp nóng trong chảo và nấu trong 5 phút.",
+      "Hòa bột bắp với nước tương và nước dùng trong bát riêng. Từ từ đổ vào chảo đang nóng và nấu thêm 5 phút.",
       "Trộn thêm đậu phộng vào.",
       "Dùng kèm với cơm nóng."
     ],
@@ -20497,7 +20497,7 @@
     ],
     "ingredientsVi": [
       "cứng",
-      "cranberry",
+      "nam việt quất",
       "đường",
       "quế",
       "yến mạch cán dẹt",
@@ -20564,8 +20564,8 @@
       "Cắt bơ thành các khối nhỏ và đặt bơ và chất làm mềm vào tủ lạnh trong 20–30 phút.",
       "Trộn bột, đường và muối trong máy xay thực phẩm và xay vài lần để trộn đều.",
       "Thêm bơ và chất làm mềm, xay 8–12 lần cho đến khi bơ có kích thước như hạt đậu.",
-      "Trộn nước và nước mắm với nhau.",
-      "Khi máy đang chạy, rót hỗn hợp nước và nước mắm xuống ống dẫn và xay cho đến khi hỗn hợp bắt đầu kết dính thành một khối bánh.",
+      "Hòa giấm với nước.",
+      "Khi máy đang chạy, rót hỗn hợp nước và giấm qua ống tiếp nguyên liệu rồi nhấn xay ngắt quãng đến khi bột bắt đầu kết thành khối.",
       "Rót hỗn hợp ra lên mặt bàn và nén lại, tạo thành một khối bánh tròn.",
       "Bọc bánh bằng giấy bạc và để lạnh khoảng 30 phút.",
       "Rộng bánh ra trên một tấm phẳng đã pha bột, tạo thành hình tròn, quay và pha bột để bánh không dính vào tấm.",
@@ -20598,7 +20598,7 @@
       "bơ lạt",
       "chất làm mềm thực vật Crisco (hoặc mỡ lợn)",
       "nước rất lạnh",
-      "nước mắm (tùy chọn; có thể giúp làm bánh nướng mềm hơn)",
+      "giấm (không bắt buộc, giúp vỏ bánh mềm hơn)",
       "bơ lạt",
       "1 cốc đóng chặt (200 gram) đường nâu đậm",
       "muối",
@@ -20661,10 +20661,10 @@
     ],
     "ingredientsVi": [
       "orzo",
-      "italian dressing",
+      "sốt trộn salad kiểu Ý",
       "phô mai mozzarella bào sợi",
-      "sliced pepperoni",
-      "2 diced tomatoes"
+      "xúc xích pepperoni thái lát",
+      "2 quả cà chua thái hạt lựu"
     ],
     "reviewed": false
   },
@@ -20762,32 +20762,32 @@
     "reviewed": false
   },
   "recipe_2605": {
-    "nameVi": "Aavakaaya (Xoài xanh ngâm)",
+    "nameVi": "Aavakaaya (xoài xanh ngâm gia vị)",
     "stepsVi": [
-      "Ngâm dứa tươi trong nước trong 10 phút rồi lau khô bằng khăn sạch.",
-      "Cắt mỗi quả dứa theo chiều dọc thành hai phần sao cho phần hạt cứng ở bên trong cũng được cắt thành hai phần, mỗi phần chắc chắn trên hai nửa.",
-      "Loại bỏ hạt. Dùng thìa cào lớp mỏng dính trên hạt.",
-      "Cắt mỗi nửa dứa thành 4–5 miếng. Mỗi miếng phải chứa một phần hạt, nếu không miếng sẽ mềm nhanh.",
-      "Làm sạch các miếng đã cắt bằng khăn khô. Chuyển các miếng đã làm sạch vào một chậu.",
-      "Rắc bột gừng lên các miếng dứa và trộn bằng tay khô.",
-      "Rót một nửa dầu lên các miếng, trộn đều bằng tay. Việc trộn dầu trước khi thêm các nguyên liệu khác là rất quan trọng. Điều này giúp các miếng giữ được độ chắc.",
-      "Trộn bột muối với dứa.",
-      "Trộn bột cỏ nếp, bột ớt đỏ, nước cốt hành và bột hạt húng lại trong một chiếc chén khác. Thêm một nửa dầu còn lại vào các bột này và trộn cho đến khi đạt độ đặc có thể nắm được bằng tay.",
-      "Trộn đều hỗn hợp với các miếng dứ或. Thêm dầu còn lại vào các miếng và trộn đều.",
-      "Đậy kín chậu bằng nắp. Nếu chậu dùng để trộn không có nắp kín, hãy chuyển nội dung vào một chiếc chén gốm hoặc chai nhựa sạch có nắp kín. Dùng một tấm vải dày gọn gàng phủ lên và bảo quản ở khay tối, mát.",
-      "Mở nắp sau 3–4 ngày, trộn đều và thử vị. Lượng muối và bột ớt cần thiết trong dứa chua phụ thuộc vào nhiều yếu tố. Nếu cần, hãy thêm muối và/hoặc bột ớt nhưng cần cẩn thận về lượng. Lượng thêm nên nhỏ để chỉ điều chỉnh hương vị chứ không thay đổi hoàn toàn. Những người muốn thêm hành khô phơi có thể làm điều đó lúc này.",
-      "Chuyển nội dung vào các chai thủy tinh, nhựa hoặc gốm."
+      "Ngâm xoài xanh trong nước 10 phút rồi dùng khăn sạch lau khô.",
+      "Bổ dọc từng quả xoài, chẻ đôi cả lớp vỏ hạt cứng sao cho mỗi nửa vỏ hạt vẫn gắn chắc vào thịt xoài.",
+      "Bỏ nhân hạt. Dùng thìa cạo lớp màng mỏng bám trên vỏ hạt.",
+      "Cắt mỗi nửa quả xoài thành 4–5 miếng. Giữ lại một phần vỏ hạt cứng trên từng miếng để xoài không bị mềm quá nhanh.",
+      "Dùng khăn khô lau sạch các miếng xoài rồi cho vào thau.",
+      "Rắc bột nghệ lên xoài, dùng tay khô trộn đều.",
+      "Rưới một nửa lượng dầu lên xoài rồi dùng tay trộn đều. Trộn dầu trước khi thêm các nguyên liệu khác để xoài giữ được độ giòn.",
+      "Trộn muối mịn với xoài.",
+      "Trong một tô khác, trộn bột mù tạt, bột ớt đỏ, tỏi nghiền và bột hạt cỏ cà ri. Thêm một nửa lượng dầu còn lại, trộn đến khi hỗn hợp có thể nắm thành khối.",
+      "Trộn đều hỗn hợp gia vị với xoài. Rưới nốt phần dầu còn lại và trộn đều.",
+      "Đậy kín thau. Nếu thau không có nắp phù hợp, chuyển xoài sang hũ sứ hoặc hộp nhựa sạch có nắp kín. Buộc một tấm vải dày sạch phủ bên ngoài rồi để nơi thoáng mát, tránh ánh sáng.",
+      "Sau 3–4 ngày, mở nắp, trộn đều và nếm thử. Lượng muối và ớt cần dùng có thể thay đổi tùy mẻ xoài. Nếu cần, chỉ thêm từng ít muối hoặc bột ớt để điều chỉnh vị. Có thể thêm tỏi khô dạng lát ở bước này.",
+      "Cho xoài vào các hũ thủy tinh, nhựa hoặc sứ."
     ],
     "ingredientsVi": [
-      "12 quả dứa chín nhỏ, tươi",
+      "xoài xanh chua cỡ vừa",
       "bột nghệ",
       "bột mù tạt",
-      "bột ớt đỏ (tăng dần theo sở thích)",
-      "muối tinh (dạng bột)",
-      "bột hạt húng",
+      "bột ớt đỏ",
+      "muối mịn",
+      "bột hạt cỏ cà ri",
       "tỏi nghiền",
-      "hành khô phơi",
-      "dầu hạt điều (dầu gingelly)"
+      "tỏi khô dạng lát",
+      "dầu mè (dầu gingelly)"
     ],
     "reviewed": false
   },
@@ -20893,7 +20893,7 @@
       "2 ớt đỏ",
       "trứng",
       "gạo nóng",
-      "2 bok choy",
+      "2 cây cải thìa",
       "vỏ dừa",
       "tiêu",
       "muối"
@@ -21600,7 +21600,7 @@
       "bột nở",
       "muối nở",
       "quế",
-      "clove",
+      "đinh hương",
       "bột nhục đậu khấu",
       "muối",
       "các loại hạt thái nhỏ",
@@ -21912,29 +21912,29 @@
     "reviewed": false
   },
   "recipe_2800": {
-    "nameVi": "Salad rau quinoa với sốt đậu phộng",
+    "nameVi": "Salad diêm mạch trộn rau củ và sốt đậu phộng (không chứa gluten)",
     "stepsVi": [
-      "Trong một chiếc bát nhỏ, thêm vào bột đậu nành, tamari, nước mắm gạo, dầu hạt hướng dương, nước cốt limon, nước sốt ớt và nước lạnh.",
-      "Trộn đều nước sốt cho đến khi hoàn toàn hòa tan.",
-      "Nấu quinoa theo hướng dẫn trong bao bì và để nguội. Đặt một bên.",
-      "Trong một bát lớn, thêm rau bắp tím, cà rốt, hành lá, ớt đỏ và lá thì là. Dùng tay nhẹ nhàng trộn đều và đặt một bên.",
-      "Khi phục vụ, trộn đều quinoa đã nguội và đã nấu chín với hỗn hợp rau, rồi thêm đậu phộng đã cắt nhỏ. Rưới nước sốt đậu nành và trộn nhẹ để hòa tan. Dùng ngay."
+      "Cho bơ đậu phộng, tamari, giấm gạo, dầu mè, nước cốt chanh, tương ớt tỏi và nước vào bát nhỏ.",
+      "Dùng phới đánh cho sốt hòa quyện.",
+      "Nấu diêm mạch theo hướng dẫn trên bao bì rồi để nguội.",
+      "Cho bắp cải, cà rốt, hành lá, ớt chuông đỏ và lá rau mùi vào tô lớn. Dùng tay trộn nhẹ rồi để riêng.",
+      "Trước khi ăn, trộn diêm mạch đã nguội và đậu phộng đập dập với rau củ. Rưới sốt đậu phộng, trộn nhẹ cho đều và dùng ngay."
     ],
     "ingredientsVi": [
-      "một ít đậu nành được nướng nhẹ và mềm mịn",
-      "tamari",
+      "bơ đậu phộng rang sơ loại mịn",
+      "nước tương tamari",
       "giấm gạo",
-      "dầu hạt hướng dương được xào nhẹ",
+      "dầu mè",
       "nước cốt chanh xanh mới vắt",
-      "mì tôm ớt",
+      "tương ớt tỏi",
       "nước lạnh",
-      "đậu phộng nướng và muối",
-      "quinoa đen đã nấu chín",
-      "rau bắp tím xé",
-      "cà rốt xé",
-      "3 cây hành lá",
-      "6 quả ớt đỏ nhỏ",
-      "lá thì là được xếp lỏng"
+      "đậu phộng rang muối đập dập",
+      "diêm mạch đen nấu chín để nguội",
+      "bắp cải tím thái sợi",
+      "cà rốt bào sợi",
+      "hành lá thái mỏng",
+      "ớt chuông đỏ mini thái mỏng",
+      "lá rau mùi"
     ],
     "reviewed": false
   },
@@ -22434,7 +22434,7 @@
     "reviewed": false
   },
   "recipe_2849": {
-    "nameVi": "Rib Rub",
+    "nameVi": "Gia vị ướp sườn",
     "stepsVi": [
       "Kết hợp tất cả các nguyên liệu vào một hộp có nắp xay."
     ],
@@ -22706,7 +22706,7 @@
     "reviewed": false
   },
   "recipe_2878": {
-    "nameVi": "Risotto ai Funghi",
+    "nameVi": "Cơm risotto nấm",
     "stepsVi": [
       "Nếu sử dụng nấm khô, ngâm chúng trong ít nhất 20 phút trong 200 ml nước ấm. Dù hướng dẫn trên bao bì nói rằng chỉ cần ngâm trong thời gian ngắn hơn, hãy bỏ qua hướng dẫn đó và ngâm ít nhất 20 phút. Khi nấm đã được tái chế đầy đủ, cắt khoảng một nửa thành những miếng nhỏ và cắt vụn phần còn lại. Không cần ngâm nấm tươi.",
       "Làm tan một nửa bơ trong một chảo chống dính hoặc chảo nấu vừa đủ, ở nhiệt độ trung bình.",
@@ -22834,7 +22834,7 @@
       "phô mai ricotta",
       "nam việt quất khô",
       "thạch táo",
-      "dried apple rings",
+      "táo cắt khoanh sấy khô",
       "hạt óc chó",
       "hạt tiêu đen",
       "6–8 lá tỏi",
@@ -22904,8 +22904,8 @@
       "bột nở",
       "bơ",
       "đường",
-      "dried currants",
-      "mace",
+      "nho khô currant",
+      "màng hạt nhục đậu khấu",
       "vỏ cam của nửa quả cam",
       "trứng",
       "trái mận nướng"
@@ -23109,7 +23109,7 @@
     "reviewed": false
   },
   "recipe_2941": {
-    "nameVi": "Rum Balls",
+    "nameVi": "Bánh viên vị rượu rum",
     "stepsVi": [
       "Kết hợp các nguyên liệu.",
       "Đúc khoảng 1 thìa cà phê bột thành những viên, khoảng 1 inch đường kính.",
@@ -23127,7 +23127,7 @@
     "reviewed": false
   },
   "recipe_2942": {
-    "nameVi": "Rum Truffles",
+    "nameVi": "Kẹo sô cô la truffle vị rượu rum",
     "stepsVi": [
       "Trộn tay. Trộn bơ với đường bột, sau đó thêm trứng желтков và cuối cùng là rum. Làm mềm chocolate bằng nồi đôi (không để nồi trong chạm vào nước trong nồi ngoài) hoặc lò vi sóng.",
       "Trộn hỗn hợp bơ đã nấu chảy với hỗn hợp bơ, và đánh bằng thìa trong khoảng 5 phút.",
@@ -23147,19 +23147,19 @@
   "recipe_2943": {
     "nameVi": "Rumaki (Gan gà và củ năng cuộn thịt xông khói)",
     "stepsVi": [
-      "Trộn nước mắm, gừng, sherry và đường trong một chiếc bát nhỏ. Thêm lòng lợn gà và miếng nước dừa vào và ngâm trong tủ lạnh ít nhất 30 phút.",
-      "Đặt một miếng lòng lợn gà và một miếng nước dừa vào giữa mỗi miếng bacon, bao kín và cố định bằng que ăn.",
-      "Đặt rumaki lên đĩa nướng hoặc đĩa nướng nông và nướng khoảng 5–6 inch cách nhiệt, cho đến khi bacon trở nên giòn, khoảng 10–15 phút. Hoặc, bạn có thể nướng các món ăn này trong lò nướng ở nhiệt độ 375°F trong khoảng 20–25 phút.",
+      "Trộn nước tương, gừng, rượu sherry và đường trong bát nhỏ. Cho gan gà và củ năng vào ướp trong tủ lạnh ít nhất 30 phút.",
+      "Đặt một miếng gan gà và một miếng củ năng vào giữa mỗi lát thịt xông khói, cuộn lại rồi dùng tăm ghim cố định.",
+      "Xếp các cuộn lên khay nướng hoặc khay nông. Nướng lửa trên cách nguồn nhiệt khoảng 13–15 cm trong 10–15 phút đến khi thịt xông khói giòn. Cũng có thể nướng ở 190 °C (375 °F) trong 20–25 phút.",
       "Dùng nóng."
     ],
     "ingredientsVi": [
       "nước tương",
       "gừng tươi băm nhỏ",
-      "sherry khô",
+      "rượu sherry khô",
       "đường",
-      "thịt xông khói",
-      "gan gà",
-      "12 miếng nước dừa đóng hộp"
+      "thịt xông khói thái lát, cắt đôi hoặc cắt làm ba",
+      "gan gà cắt đôi",
+      "củ năng đóng hộp thái lát, cắt đôi"
     ],
     "reviewed": false
   },
@@ -23635,7 +23635,7 @@
       "cubed ớt",
       "cubed khoai tây",
       "cubed củ cải đường",
-      "cubed daikon",
+      "củ cải trắng cắt khối",
       "1/4–1 thìa cà phê bột ớt nóng",
       "sambar masalar",
       "đậu cô ve",
@@ -23750,7 +23750,7 @@
     "stepsVi": [
       "Nóng dầu ô liu trong một chiếc chảo lớn có đáy dốc ở nhiệt độ trung bình cao. Cho hành tây vào và xào cho đến khi chuyển màu vàng.",
       "Trong khi đó, trộn nước dùng và bột gạo. Đặt một bên.",
-      "Khi hành tây đã xào xong, cho nước mắm, muối và tiêu vào chảo. Giảm nhiệt độ xuống mức trung bình thấp.",
+      "Khi hành tím đã chín, thêm mù tạt, muối và tiêu vào chảo. Hạ xuống lửa vừa nhỏ.",
       "Khi nước dùng đạt nhiệt độ gần mức sôi nhẹ, cho hỗn hợp nước dùng vào. Nấu liên tục, khuấy đều, cho đến khi nước dùng trở nên đặc nhẹ.",
       "Khuấy thêm bơ không muối từng thìa 1 lần, chờ bơ lần trước hoàn toàn tan chảy mới cho lần tiếp theo.",
       "Khi đã dùng hết bơ, tắt lò.",
@@ -23763,7 +23763,7 @@
       "muối",
       "tiêu đen mới xay",
       "dầu ô liu",
-      "1 shallot",
+      "1 củ hành tím",
       "bơ lạt"
     ],
     "reviewed": false
@@ -23859,7 +23859,7 @@
       "Nóng dầu trong một cái chảo chống dính. Cho gừng vào, xào trong 20 giây cho đến khi có mùi thơm.",
       "Thêm bacon, tôm, cánh cá và gà. Xào nhanh cho đến khi chúng thay đổi màu sắc.",
       "Thêm gạo, sau đó là cải thảo và hành lá.",
-      "Điều chỉnh hương vị bằng muối, tiêu, hành tây và nước mắm.",
+      "Nêm muối, tiêu, ớt jalapeño và nước tương.",
       "Dùng với nước sốt."
     ],
     "ingredientsVi": [
@@ -23956,7 +23956,7 @@
       "10 vòng hành tây cắt lát",
       "5 con tôm sú",
       "4 miếng cá nướng",
-      "crabstick",
+      "thanh cua",
       "tỏi",
       "sốt cà chua",
       "nước sốt ớt",
@@ -24334,7 +24334,7 @@
     "reviewed": false
   },
   "recipe_3082": {
-    "nameVi": "Shortbread",
+    "nameVi": "Bánh quy bơ",
     "stepsVi": [
       "Nhiệt độ lò ở 140°C (275°F hoặc vạch lò 1).",
       "Trộn bơ và đường cho đến khi nhẹ và bông.",
@@ -25096,7 +25096,7 @@
     "reviewed": false
   },
   "recipe_3207": {
-    "nameVi": "Spaghetti Bake",
+    "nameVi": "Mì spaghetti đút lò",
     "stepsVi": [
       "Nhiệt độ lò 350°F (180°C).",
       "Xào thịt xay với củ cải. Khi chín, trộn thêm nước sốt spaghetti và gia vị.",
@@ -25156,9 +25156,9 @@
       "dầu thực vật",
       "hành tây",
       "thịt bò xay",
-      "chopped tomatoes",
+      "cà chua cắt nhỏ",
       "cà chua cô đặc",
-      "chopped fresh basil",
+      "húng tây tươi thái nhỏ",
       "ricotta",
       "trứng",
       "kinh giới oregano khô",
@@ -25365,7 +25365,7 @@
       "bơ",
       "sữa",
       "đường",
-      "spelt flour",
+      "bột lúa mì spelt",
       "bột nở",
       "muối",
       "trứng"
@@ -25373,7 +25373,7 @@
     "reviewed": false
   },
   "recipe_3224": {
-    "nameVi": "Spice Rub",
+    "nameVi": "Hỗn hợp gia vị ướp",
     "stepsVi": [
       "Kết hợp tất cả các nguyên liệu vào một hộp kín.",
       "Lưu trữ ở nơi mát, tối sẽ giữ được lâu."
@@ -25565,7 +25565,7 @@
       "Dùng các miếng chip pita để phục vụ sốt."
     ],
     "ingredientsVi": [
-      "6-inch (15 cm) pita pockets",
+      "bánh pita rỗng ruột đường kính 15 cm",
       "cheese cheddar mạnh",
       "sốt mayonnaise",
       "olive đen",
@@ -25696,7 +25696,7 @@
       "Đổ khoảng 2 thìa canh phô mai feta xay lên bốn viên, rồi phủ lên bốn viên còn lại.",
       "Nén chặt để phẳng, rồi nếp viền chặt để tạo thành bốn chiếc burger. Đặt vào tủ lạnh.",
       "Nấu như các chiếc burger thông thường trong chảo hoặc trên lò nướng. Cần xử lý nhẹ nhàng để tránh vỡ.",
-      "Dùng bánh trắng hoặc bánh rye nướng để ăn kèm với nước mắm cay."
+      "Dùng với bánh mì trắng hoặc bánh mì lúa mạch đen nướng giòn và mù tạt cay."
     ],
     "ingredientsVi": [
       "thịt bò xay",
@@ -26036,26 +26036,26 @@
     "reviewed": false
   },
   "recipe_3300": {
-    "nameVi": "Thịt lợn hấp với rau cải cay",
+    "nameVi": "Thịt heo nấu cải bẹ xanh",
     "stepsVi": [
-      "Rửa rau, bỏ phần thân cứng.",
-      "Đun sôi một nồi nước lớn, cho rau vào và nấu trong 2 phút.",
-      "Rửa rau và rửa lại bằng nước lạnh để dừng quá trình nấu. Rửa lại, sau đó cắt rau thành các miếng dài theo đường chéo.",
-      "Trong một bát trung bình, trộn sữa bột ngô và nước. Cho đường, nước mắm trắng và rượu gạo vào. Cắt thịt thành những lát mỏng và cho vào hỗn hợp. Ngâm khoảng 20 phút, trộn thường xuyên.",
-      "Nóng dầu trong chảo đã được nung nóng hoặc chảo dày lớn ở nhiệt độ trung bình. Cho nước sốt đậu nành vào và xào trong 1 phút.",
-      "Thêm thịt vào và xào trong 2 phút.",
-      "Thêm rau cải cay và nước. Trộn đều và nấu nhẹ trong khoảng 4–5 phút, cho đến khi thịt chín và rau mềm.",
-      "Thêm tiêu đen và phục vụ."
+      "Rửa cải, bỏ phần cuống già.",
+      "Đun sôi một nồi nước lớn, cho cải vào luộc 2 phút.",
+      "Vớt cải ra, xả nước lạnh để cải không chín thêm. Để ráo rồi thái xéo thành dải dài.",
+      "Hòa bột bắp với nước trong tô. Khuấy thêm đường, nước tương và rượu gạo. Thái thịt heo thành lát mỏng, cho vào ướp khoảng 20 phút, thỉnh thoảng đảo đều.",
+      "Đun nóng dầu trong chảo sâu lòng hoặc chảo đáy dày ở lửa vừa. Cho sốt đậu đen tỏi vào đảo 1 phút.",
+      "Thêm thịt heo, xào 2 phút.",
+      "Cho cải và nước vào, đảo đều rồi đun liu riu khoảng 4–5 phút đến khi thịt chín hẳn và cải mềm.",
+      "Rắc tiêu và dùng nóng."
     ],
     "ingredientsVi": [
-      "rau cải cay",
-      "sữa bột ngô pha với 1 thìa canh nước lạnh",
+      "cải bẹ xanh",
+      "bột bắp pha với 1 thìa cà phê nước lạnh",
       "đường",
       "nước tương nhạt",
       "rượu gạo hoặc nước",
-      "thịt lợn đùi",
+      "thịt thăn heo",
       "dầu thực vật",
-      "nước sốt đậu nành và hành",
+      "sốt đậu đen lên men và tỏi",
       "nước",
       "tiêu đen mới xay"
     ],
@@ -26556,7 +26556,7 @@
     "reviewed": false
   },
   "recipe_3366": {
-    "nameVi": "Super Foamy Milkshake",
+    "nameVi": "Sữa lắc nhiều bọt",
     "stepsVi": [
       "Trộn bột đậu locust, bột inulin và bột sữa ngọt cùng nhau.",
       "Thêm hỗn hợp bột này vào sữa béo thấp.",
@@ -26596,7 +26596,7 @@
     "nameVi": "Suqaar (Thịt xào gia vị Somali)",
     "stepsVi": [
       "Trong một chảo lớn hoặc chảo chống dính, đun nóng dầu thực vật ở nhiệt độ trung bình đến cao.",
-      "Thêm洋葱 đã cắt nhỏ vào dầu nóng và xào cho đến khi nó mềm và trong suốt.",
+      "Thêm hành tây đã cắt nhỏ vào dầu nóng và xào cho đến khi nó mềm và trong suốt.",
       "Thêm gừng đã xay nhỏ vào và xào thêm một phút cho đến khi có mùi thơm.",
       "Thêm thịt bò đã cắt mỏng vào chảo và xào cho đến khi thịt chuyển sang màu nâu và có lớp cháy đẹp ở hai mặt.",
       "Thêm dâu tây đã cắt nhỏ và ớt chuông đã cắt mỏng. Tiếp tục xào nhanh cho đến khi rau củ mềm nhẹ.",
@@ -26634,16 +26634,16 @@
       "Đổ hỗn hợp vào chén. Đặt chén vào lò đã nướng trước ở nhiệt độ 350°F (170°C). Nướng Bojo khoảng một giờ. Mặt trên cần chắc nhưng không khô ở bên trong."
     ],
     "ingredientsVi": [
-      "cassava",
-      "1 coconut",
+      "khoai mì",
+      "1 quả dừa",
       "trứng",
       "quế",
-      "almond essence",
+      "tinh chất hạnh nhân",
       "hương liệu vani",
       "đường",
       "bơ",
       "muối",
-      "1 big glass milk",
+      "1 ly sữa lớn",
       "nho khô"
     ],
     "reviewed": false
@@ -26745,7 +26745,7 @@
       "Cắt mỏng theo chiều thịt và phục vụ kèm với nước sốt còn lại, hoặc bọc kín bằng một miếng nhựa mới và bảo quản trong tủ lạnh tối đa 3 ngày."
     ],
     "ingredientsVi": [
-      "ahi tuna loin",
+      "thăn cá ngừ ahi",
       "tương cà",
       "giấm rượu gạo",
       "đường nâu nhạt",
@@ -26759,7 +26759,7 @@
     "stepsVi": [
       "Trộn muối, mật ong, nước và sữa dừa vào một túi zip có dung tích 1 gallon. Thêm thịt lợn vào và trộn đều để phủ đều; cho vào tủ lạnh trong 2h30–3 giờ.",
       "Rửa thịt lợn và thấm khô bằng giấy thấm. Thả bỏ phần nước ngâm còn lại.",
-      "Trộn sốt, nước cốt, dầu và nước mắm. Trộn thịt lợn vào hỗn hợp và đặt lên khay nướng trên khay nướng.",
+      "Trộn tương cà, giấm, dầu và nước tương. Lăn thịt heo qua hỗn hợp cho thấm đều rồi đặt lên vỉ trong khay nướng.",
       "Trộn các nguyên liệu còn lại và ép đều vào các mặt của thịt. Chèn nhiệt kế kim vào giữa và nướng trong lò ở nhiệt độ 220°C (425°F) cho đến khi nhiệt độ bên trong đạt 60°C (140°F) cho độ chín vừa phải.",
       "Chuyển ra đĩa và để nghỉ 7 phút. Dùng kèm nước xốt ngọt chua."
     ],
@@ -26992,7 +26992,7 @@
   "recipe_3400": {
     "nameVi": "Nước mắm thịt lợn ngọt",
     "stepsVi": [
-      "Trộn nước mắm trắng và đường vào một bát. Cho thịt lợn vào và ngâm trong tủ lạnh ít nhất 36–48 giờ, nhằm duy trì chất lượng và hương vị của thịt lợn.",
+      "Hòa đường với nước tương nhạt trong tô. Cho thịt heo vào ướp trong tủ lạnh 36–48 giờ để thịt thấm vị.",
       "Nấu thịt lợn bằng nước sôi khoảng 20 phút. Sau khi nấu xong, để thịt nghỉ khoảng 10 phút.",
       "Cắt thịt lợn thành những miếng.",
       "Đặt đường cát vào chảo, đun nhỏ lửa cho đến khi tan. Đun tiếp cho đến khi đường chuyển màu. Cho nước mắm và nước vào cùng một lúc.",
@@ -27267,7 +27267,7 @@
     "reviewed": false
   },
   "recipe_3441": {
-    "nameVi": "Tahini Cookies",
+    "nameVi": "Bánh quy mè tahini",
     "stepsVi": [
       "Nhiệt độ lò ở 175°C (350°F). Dùng dầu mỡ để xịt hoặc lăn các đĩa bánh.",
       "Trong một chiếc bát trung bình, trộn đều tahini, mật ong và gừng bột.",
@@ -27280,7 +27280,7 @@
       "sốt mè tahini",
       "mật ong",
       "bột quế",
-      "quick-cooking oats",
+      "yến mạch nấu nhanh",
       "hạt óc chó thái nhỏ"
     ],
     "reviewed": false
@@ -27863,7 +27863,7 @@
     "reviewed": false
   },
   "recipe_3509": {
-    "nameVi": "Dressing Thousand Island",
+    "nameVi": "Sốt trộn salad Thousand Island",
     "stepsVi": [
       "Trộn tất cả các nguyên liệu vào máy xay, xay cho đến khi mịn. Mục tiêu là có một loại nước sốt màu hồng mịn.",
       "Rót nước sốt vào một bát, cho vào tủ lạnh và đậy kín ít nhất 30 phút trước khi sử dụng."
@@ -28493,7 +28493,7 @@
       "thịt gà đã nấu chín",
       "hành tây",
       "súp kem gà",
-      "dressing ranch",
+      "sốt ranch",
       "sữa",
       "phô mai cheddar bào sợi",
       "bột bánh nướng đóng băng"
@@ -28609,7 +28609,7 @@
     "reviewed": false
   },
   "recipe_3655": {
-    "nameVi": "Cheesecake Vancouver",
+    "nameVi": "Bánh phô mai kiểu Vancouver",
     "stepsVi": [
       "Nhiệt độ lò 160°C.",
       "Trộn phô mai kem và phô mai ricotta cho đều, tiếp tục trộn khi cho đường, rồi cho trứng vào.",
@@ -28682,7 +28682,7 @@
     "reviewed": false
   },
   "recipe_3658": {
-    "nameVi": "Vanilla Fudge I",
+    "nameVi": "Kẹo mềm vani I",
     "stepsVi": [
       "Dùng giấy bao chống dính phủ kín một khay sâu.",
       "Trộn đường trắng, syrup, sữa đặc và bơ vào một nồi.",
@@ -28702,7 +28702,7 @@
     "reviewed": false
   },
   "recipe_3659": {
-    "nameVi": "Vanilla Fudge II",
+    "nameVi": "Kẹo mềm vani II",
     "stepsVi": [
       "Dùng giấy bạc lót khay nướng (đảm bảo giấy bạc vượt ra ngoài khay), rồi dùng bơ để bôi đều lên khay.",
       "Trong nồi nấu, trộn đường, sữa và bơ.",
@@ -29067,7 +29067,7 @@
     "reviewed": false
   },
   "recipe_3700": {
-    "nameVi": "Waffles",
+    "nameVi": "Bánh waffle",
     "stepsVi": [
       "Dùng dầu thấm nhẹ lên khay của máy làm waffles, đóng nắp máy và nướng theo hướng dẫn của nhà sản xuất.",
       "Trong một bát nhỏ, đánh trứng trắng cho đến khi cứng (nhưng không khô) và đặt một bên.",
@@ -29258,16 +29258,16 @@
       "Dùng ống hút để đổ toàn bộ vào chai và nút kín. Để yên trong 2–3 tuần ở nhiệt độ 75°F."
     ],
     "ingredientsVi": [
-      "kent goldings hop pellets",
-      "fuggles hop pellets",
-      "light malt extract",
-      "light dried malt extract",
-      "crushed amber crystal malt",
-      "biscuit malt",
+      "hoa bia Kent Goldings dạng viên",
+      "hoa bia Fuggles dạng viên",
+      "chiết xuất mạch nha sáng màu",
+      "chiết xuất mạch nha sáng màu dạng khô",
+      "mạch nha caramel màu hổ phách nghiền",
+      "mạch nha biscuit",
       "white house honey",
-      "gypsum",
-      "1 pkg windsor dry ale yeast",
-      "corn sugar (powdered glucose) for priming"
+      "thạch cao thực phẩm",
+      "1 gói men bia ale khô Windsor",
+      "đường ngô (glucose dạng bột) để tạo ga khi đóng chai"
     ],
     "reviewed": false
   },
@@ -30383,27 +30383,27 @@
     "reviewed": false
   },
   "recipe_1773": {
-    "nameVi": "Kik Alicha (Đậu Hà Lan vàng tách đôi hầm)",
+    "nameVi": "Kik Alicha (đậu Hà Lan vàng hầm kiểu Ethiopia)",
     "ingredientsVi": [
-      "các hạt đậu vàng được tách riêng",
-      "hành tây",
-      "tỏi",
+      "đậu Hà Lan vàng tách đôi",
+      "hành tây băm",
+      "tỏi băm",
       "gừng bào",
-      "niter kibbeh (bơ đã làm sạch và nêm gia vị ethiopia) hoặc bơ/ dầu thông thường",
+      "bơ lọc tẩm gia vị Ethiopia (niter kibbeh) hoặc bơ thường hay dầu ăn",
       "nghệ",
       "thì là Ai Cập",
       "bột ớt paprika",
       "muối",
-      "rau mùi hoặc mùi tây tươi"
+      "rau mùi hoặc mùi tây tươi thái nhỏ"
     ],
     "stepsVi": [
-      "Rinse the yellow split peas under cold water in a strainer to remove any dirt or debris. Drain in a strainer.",
-      "In a medium-sized pot, combine the rinsed split peas, chopped onion, minced garlic, grated ginger, niter kibbeh, turmeric, cumin, paprika, and salt.",
-      "Add enough water to cover the split peas by about an inch.",
-      "Đun sôi nồi trên lửa vừa đến lửa mạnh. Giảm lửa xuống lửa nhỏ, đậy nắp và nấu nhỏ khoảng 35–40 phút, hoặc cho đến khi đậu nành bị nứt mềm và chín hoàn toàn. Trộn đều thường xuyên để tránh dính. Nếu cần, thêm nước vào trong quá trình nấu để duy trì độ đặc mong muốn.",
-      "Thử nước cốt và điều chỉnh hương vị bằng muối, nếu cần thiết.",
-      "Lấy ra khỏi lò và để yên vài phút để các hương vị hòa quyện với nhau.",
-      "Trang trí bằng rau mùi hoặc rau mùi tây đã cắt nhỏ. Dùng nóng như một món chính hoặc như một phần của bữa ăn truyền thống của Ethiopia, đi kèm với injera (món bánh phẳng của Ethiopia) hoặc cơm."
+      "Cho đậu vào rây, xả dưới vòi nước lạnh để loại bỏ bụi bẩn rồi để ráo.",
+      "Cho đậu, hành tây, tỏi, gừng, bơ niter kibbeh, nghệ, thì là Ai Cập, bột ớt paprika và muối vào nồi cỡ vừa.",
+      "Đổ nước ngập mặt đậu khoảng 2,5 cm.",
+      "Đun sôi ở lửa vừa lớn. Hạ lửa nhỏ, đậy nắp và hầm khoảng 35–40 phút hoặc đến khi đậu chín mềm. Thỉnh thoảng đảo để đậu không dính đáy nồi. Thêm nước nếu cần để món hầm có độ sánh vừa ý.",
+      "Nếm và thêm muối nếu cần.",
+      "Tắt bếp, để vài phút cho gia vị thấm đều.",
+      "Rắc rau mùi hoặc mùi tây tươi thái nhỏ lên trên. Dùng nóng với bánh mì dẹt injera hoặc cơm, làm món chính hoặc ăn cùng các món Ethiopia khác."
     ],
     "reviewed": false
   },
@@ -30714,7 +30714,7 @@
     "reviewed": false
   },
   "recipe_2525": {
-    "nameVi": "Pasta Casserole (Pastitsio)",
+    "nameVi": "Mì ống đút lò kiểu Hy Lạp (Pastitsio)",
     "ingredientsVi": [
       "dầu ô liu",
       "hành tây",
