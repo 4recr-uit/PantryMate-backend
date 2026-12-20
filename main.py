@@ -2,13 +2,10 @@ import time
 import logging
 
 from threading import BoundedSemaphore
-
+from typing import Literal, Annotated
 from fastapi import FastAPI, HTTPException
-
-from pydantic import BaseModel, Field, FiniteFloat
-
+from pydantic import BaseModel, Field, FiniteFloat, StringConstraints
 from services.optimized_rag import suggest_recipes
-
 from services.recipe_personalizer import personalize_recipes
 
 
@@ -58,6 +55,22 @@ class RecipeSuggestRequest(BaseModel):
 
     useAI: bool = False
 
+    language: Literal["vi", "en"] = "vi"
+
+    excludedIngredients: list[
+        Annotated[
+            str,
+            StringConstraints(
+                strip_whitespace=True,
+                min_length=1,
+                max_length=100
+            )
+        ]
+    ] = Field(
+        default_factory=list,
+        max_length=100
+    )
+
 
 # ====================================
 # HEALTH CHECK
@@ -106,14 +119,19 @@ def suggest(request: RecipeSuggestRequest):
         ]
 
         # Retrieval + Ranking
-        result = suggest_recipes(inventory)
+        result = suggest_recipes(
+            inventory,
+            language=request.language,
+            excluded_ingredients=request.excludedIngredients
+        )
 
         # AI Personalization là tùy chọn
         if request.useAI:
 
             result = personalize_recipes(
                 result,
-                inventory
+                inventory,
+                language=request.language
             )
 
         response_time = (
@@ -129,10 +147,14 @@ def suggest(request: RecipeSuggestRequest):
 
             "useAI": request.useAI,
 
+            "language": request.language,
+
             "responseTime": round(
                 response_time,
                 2
             ),
+
+            "excludedIngredients": request.excludedIngredients,
 
             "recipes": result["recipes"]
         }

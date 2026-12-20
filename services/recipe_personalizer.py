@@ -10,7 +10,16 @@ from services.ingredient_matcher import normalize_name
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
 
-def personalize_recipes(result, inventory):
+def personalize_recipes(result, inventory, language="vi"):
+
+    if language not in ("vi", "en"):
+        raise ValueError("Unsupported recipe language")
+
+    target_language = (
+        "English"
+        if language == "en"
+        else "Vietnamese"
+    )
 
     recipes = result["recipes"]
 
@@ -71,29 +80,33 @@ def personalize_recipes(result, inventory):
         })
 
     expected_format = {
-        f"recipe_{i}": "Lý do đề xuất ngắn gọn"
+        f"recipe_{i}": (
+            "Short recommendation reason"
+            if language == "en"
+            else "Lý do đề xuất ngắn gọn"
+        )
         for i in range(1, len(recipes) + 1)
     }
 
     prompt = f"""
-Dữ liệu món ăn:
+Recipe data:
 
 {json.dumps(context, ensure_ascii=False)}
 
-Viết một câu tiếng Việt ngắn giải thích
-vì sao mỗi món ăn được đề xuất.
+Write one short sentence explaining each recipe recommendation.
 
-Yêu cầu:
+Requirements:
 
-- Ưu tiên nguyên liệu sắp hết hạn.
-- Không tự tạo thêm thông tin.
-- Không thay đổi công thức.
-- Mỗi lý do tối đa 20 từ.
-- Sử dụng đúng key của từng món.
-- Không trả về array hoặc recipeIndex.
-- Chỉ trả về JSON.
+- Write every reason in {target_language}.
+- Prioritize ingredients nearing expiration.
+- Do not invent information.
+- Do not modify the recipe.
+- Maximum 20 words per reason.
+- Use exactly the key provided for each recipe.
+- Do not return an array or recipeIndex.
+- Return only JSON.
 
-Định dạng:
+Format:
 
 {json.dumps(expected_format, ensure_ascii=False)}
 """
@@ -109,9 +122,10 @@ Yêu cầu:
                 {
                     "role": "system",
                     "content": (
-                        "Bạn là trợ lý PantryMate. "
-                        "Trả lời ngắn gọn, đúng dữ liệu "
-                        "và đúng JSON Schema."
+                        "You are PantryMate's assistant. "
+                        f"Respond only in {target_language}. "
+                        "Use only the provided data. "
+                        "Keep reasons concise and follow the JSON schema." 
                     )
                 },
                 {

@@ -10,6 +10,12 @@ from services.recipe_ranker import (
     select_diverse_recipes
 )
 
+from services.ingredient_exclusion import (
+    build_exclusion_patterns,
+    filter_inventory,
+    recipe_contains_excluded
+)
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -41,7 +47,15 @@ collection = client.get_collection(
 )
 
 
-def suggest_recipes(inventory):
+def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
+
+    if language not in ("vi", "en"):
+        raise ValueError("Unsupported recipe language")
+
+    excluded_ingredients = excluded_ingredients or []
+    exclusion_pattern = build_exclusion_patterns(
+        excluded_ingredients
+    )
 
     # =============================
     # 1. INVENTORY VALIDATION
@@ -52,6 +66,11 @@ def suggest_recipes(inventory):
         if item["quantity"] > 0
         and item["daysUntilExpiry"] >= 0
     ]
+
+    available = filter_inventory(
+        available,
+        exclusion_pattern
+    )
 
     if not available:
         return {"recipes": []}
@@ -77,7 +96,7 @@ def suggest_recipes(inventory):
 
     translations = {}
 
-    if TRANSLATION_FILE.exists():
+    if (language == "vi" or excluded_ingredients) and TRANSLATION_FILE.exists():
         with open(TRANSLATION_FILE, encoding="utf-8") as f:
             translations = json.load(f)
 
@@ -124,6 +143,55 @@ def suggest_recipes(inventory):
             for recipe in recipes
         )
     )
+
+    # ====================================
+    # FILTER EXCLUDED INGREDIENTS
+    # ====================================
+
+    original_count = len(recipes)
+
+    recipes = [
+        recipe for recipe in recipes
+        if not recipe_contains_excluded(
+            recipe,
+            exclusion_pattern
+        )
+    ]
+
+    # Cập nhật recipe_map sau khi loại công thức
+    recipe_map = {
+        recipe["id"]: recipe
+        for recipe in recipes
+    }
+
+    print("Excluded ingredients:", excluded_ingredients)
+
+    print(
+        "Excluded recipes:",
+        original_count - len(recipes)
+    )
+
+    print("Eligible catalog:", len(recipes))
+
+    if not recipes:
+        return {"recipes": []}
+
+    # ===================================
+    # APPLY REQUEST LANGUAGE
+    # ===================================
+
+    if language == "en":
+
+        for recipe in recipes:
+
+            recipe["language"] = "en"
+            recipe["nameVi"] = None
+            recipe["stepsVi"] = None
+
+            for ingredient in recipe["ingredients"]:
+                ingredient["nameVi"] = None
+
+    print("Requested language:", language)
 
     # =============================
     # 3. NORMALIZE QUERY
@@ -276,6 +344,25 @@ def suggest_recipes(inventory):
             or []
         )
 
+        recipe_language = recipe.get("language", "en")
+
+        sufficient = matching["summary"]["sufficientIngredients"]
+        total = matching["summary"]["totalIngredients"]
+
+        if recipe_language == "en":
+
+            description = (
+                f"You have sufficient quantities of "
+                f"{sufficient}/{total} required ingredients."
+            )
+
+        else:
+
+            description = (
+                f"Món ăn có {sufficient}/{total} "
+                f"nguyên liệu đủ số lượng."
+            )
+
         # Công thức chưa được kiểm tra cần người dùng xác nhận
         reviewed = recipe.get("reviewed", False)
 
@@ -284,17 +371,9 @@ def suggest_recipes(inventory):
 
             "name": recipe_name,
 
-            "language": recipe.get(
-                "language",
-                "en"
-            ),
+            "language": recipe_language,
 
-            "description": (
-                f"Món ăn có "
-                f"{matching['summary']['sufficientIngredients']}"
-                f"/{matching['summary']['totalIngredients']} "
-                f"nguyên liệu đủ số lượng."
-            ),
+            "description": description,
 
             "ingredients": matching["ingredients"],
 
