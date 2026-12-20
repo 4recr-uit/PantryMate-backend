@@ -84,9 +84,19 @@ def suggest_recipes(inventory):
     translated_count = 0
 
     for recipe in recipes:
+
         translated = translations.get(recipe["id"])
 
         if not translated:
+            continue
+
+        # Kiểm tra cấu trúc bản dịch
+        if (
+            len(translated["ingredientsVi"])
+            != len(recipe["ingredients"])
+            or len(translated["stepsVi"])
+            != len(recipe.get("stepsEn", []))
+        ):
             continue
 
         recipe["nameVi"] = translated["nameVi"]
@@ -100,9 +110,19 @@ def suggest_recipes(inventory):
             if not ingredient.get("nameVi"):
                 ingredient["nameVi"] = translated_name
 
+        translated_count += 1
+
     print(
         "Cached translations applied:",
         translated_count
+    )
+
+    print(
+        "Vietnamese recipes:",
+        sum(
+            recipe.get("language") == "vi"
+            for recipe in recipes
+        )
     )
 
     # =============================
