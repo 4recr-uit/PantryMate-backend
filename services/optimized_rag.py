@@ -46,6 +46,30 @@ collection = client.get_collection(
     embedding_function=None
 )
 
+def uses_priority_ingredient(
+    result,
+    priority_names,
+    allow_unverified=False
+):
+
+    valid_statuses = {
+        "sufficient",
+        "insufficient"
+    }
+
+    if allow_unverified:
+
+        valid_statuses.update({
+            "incompatible_unit",
+            "unknown_quantity"
+        })
+
+    return any(
+        ingredient["canonicalName"] in priority_names
+        and ingredient["status"] in valid_statuses
+        for ingredient in result["matching"]["ingredients"]
+    )
+
 
 def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
 
@@ -78,6 +102,35 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
     available.sort(
         key=lambda x: x["daysUntilExpiry"]
     )
+
+    # ====================================
+    # EXPIRY PRIORITY
+    # ====================================
+
+    urgent_inventory = [
+        item for item in available
+        if 0 <= item["daysUntilExpiry"] <= 7
+    ]
+
+    priority_names = set()
+
+    if urgent_inventory:
+        nearest_expiry = min(
+            item["daysUntilExpiry"]
+            for item in urgent_inventory
+        )
+
+        priority_names = {
+            normalize_name(item["name"])
+            for item in urgent_inventory
+            if item["daysUntilExpiry"] == nearest_expiry
+        }
+
+    print(
+        "Priority ingredients:",
+        sorted(priority_names)
+    )
+
 
     # =============================
     # 2. LOAD RECIPE CATALOG
@@ -279,16 +332,24 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
             ranked.append(result)
 
         # Tìm thêm ứng viên nếu chưa đủ 3 món
-        if (
-            len(ranked) >= TOP_K
-            or candidate_limit >= total_indexed
+        has_priority_candidate = any(
+        uses_priority_ingredient(item, priority_names)
+            for item in ranked
+        )
+
+        if candidate_limit >= total_indexed:
+            break
+
+        if len(ranked) >= TOP_K and (
+            not priority_names
+            or has_priority_candidate
         ):
             break
 
         candidate_limit = min(
-            candidate_limit * 3,
-            total_indexed
-        )
+                candidate_limit * 3,
+                total_indexed
+                )
 
     print("Vector candidates:", candidate_limit)
     print("Eligible candidates:", len(ranked))
@@ -298,9 +359,9 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
     # =============================
 
     ranked.sort(
-        key=lambda item: item["scores"]["finalScore"],
-        reverse=True
-    )
+            key=lambda item: item["scores"]["finalScore"],
+            reverse=True
+            )
 
     main_candidates = [
             item for item in ranked
@@ -310,15 +371,91 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
 
     # Nếu đủ 3 món chứa nguyên liệu chính,
     # chỉ chọn trong nhóm đó.
-    if len(main_candidates) >= TOP_K:
-        selected = select_diverse_recipes(
-            main_candidates,
-            limit=TOP_K
+
+    # ====================================
+    # PRIORITY-AWARE RECIPE SELECTION
+    # ====================================
+
+    priority_candidates = [
+        item for item in ranked
+            if uses_priority_ingredient(item, priority_names)
+        ]
+
+    # Fallback khi khớp tên nguyên liệu ưu tiên
+    # nhưng chưa xác nhận được định lượng.
+    if not priority_candidates:
+        priority_candidates = [
+            item for item in ranked
+            if uses_priority_ingredient(
+                item,
+                priority_names,
+                allow_unverified=True
+            )
+    ]
+
+    if priority_candidates:
+        print(
+            "Priority fallback: "
+            "ingredient quantity requires confirmation"
         )
+
+    priority_candidates.sort(
+        key=lambda item: item["scores"]["finalScore"],
+        reverse=True
+        )
+
+    print(
+        "Priority recipe candidates:",
+        len(priority_candidates)
+        )
+
+    selection_pool = (
+        main_candidates
+        if len(main_candidates) >= TOP_K
+        else ranked
+        )
+
+    if priority_candidates:
+
+        best_priority = priority_candidates[0]
+
+        selected = [best_priority]
+
+        selected_ids = {
+            best_priority["recipe"]["id"]
+            }
+
+        remaining = [
+            item for item in selection_pool
+            if item["recipe"]["id"] not in selected_ids
+            ]
+
+        if len(remaining) < TOP_K - 1:
+
+            remaining = [
+                item for item in ranked
+                if item["recipe"]["id"] not in selected_ids
+                ]
+
+        selected.extend(
+            select_diverse_recipes(
+                remaining,
+                limit=TOP_K - 1
+                )
+            )
+
     else:
         selected = select_diverse_recipes(
-            ranked,
+            selection_pool,
             limit=TOP_K
+            )
+
+    print(
+        "Selected recipes:",
+        [
+            item["recipe"]["nameEn"]
+            for item in selected
+            ]
         )
 
     # =============================

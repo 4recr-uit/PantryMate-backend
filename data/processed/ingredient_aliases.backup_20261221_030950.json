@@ -1,0 +1,222 @@
+{
+  "eggs": [
+    "trứng",
+    "trứng gà",
+    "egg",
+    "eggs"
+  ],
+  "milk": [
+    "sữa",
+    "sữa tươi",
+    "milk"
+  ],
+  "wheat flour": [
+    "bột mì",
+    "wheat flour",
+    "flour",
+    "all-purpose flour",
+    "plain flour"
+  ],
+  "pork": [
+    "thịt heo",
+    "thịt lợn",
+    "pork"
+  ],
+  "chicken": [
+    "gà",
+    "thịt gà",
+    "chicken"
+  ],
+  "beef": [
+    "thịt bò",
+    "beef"
+  ],
+  "tomato": [
+    "cà chua",
+    "tomato",
+    "tomatoes"
+  ],
+  "garlic": [
+    "tỏi",
+    "garlic"
+  ],
+  "onion": [
+    "hành tây",
+    "onion",
+    "onions"
+  ],
+  "rice": [
+    "gạo",
+    "rice"
+  ],
+  "potato": [
+    "khoai tây",
+    "potato",
+    "potatoes"
+  ],
+  "carrot": [
+    "cà rốt",
+    "carrot",
+    "carrots"
+  ],
+  "sugar": [
+    "granulated sugar",
+    "sugar",
+    "white granulated sugar",
+    "white sugar",
+    "đường",
+    "đường trắng"
+  ],
+  "salt": [
+    "muối",
+    "salt"
+  ],
+  "butter": [
+    "butter",
+    "bơ",
+    "melted butter"
+  ],
+  "fish sauce": [
+    "nước mắm",
+    "fish sauce"
+  ],
+  "tofu": [
+    "đậu hũ",
+    "đậu phụ",
+    "tofu"
+  ],
+  "shrimp": [
+    "tôm",
+    "shrimp",
+    "prawn",
+    "prawns"
+  ],
+  "cucumber": [
+    "dưa leo",
+    "dưa chuột",
+    "cucumber"
+  ],
+  "chicken breast": [
+    "chicken breast",
+    "chicken breasts",
+    "ức gà"
+  ],
+  "chicken thigh": [
+    "chicken thigh",
+    "chicken thighs",
+    "đùi gà"
+  ],
+  "ground pork": [
+    "ground pork",
+    "minced pork",
+    "thịt heo xay"
+  ],
+  "ground beef": [
+    "ground beef",
+    "minced beef",
+    "thịt bò xay"
+  ],
+  "fish": [
+    "cá",
+    "fish"
+  ],
+  "salmon": [
+    "cá hồi",
+    "salmon"
+  ],
+  "cabbage": [
+    "bắp cải",
+    "cabbage"
+  ],
+  "spinach": [
+    "cải bó xôi",
+    "rau bina",
+    "spinach"
+  ],
+  "mushroom": [
+    "mushroom",
+    "mushrooms",
+    "nấm"
+  ],
+  "ginger": [
+    "ginger",
+    "gừng"
+  ],
+  "green onion": [
+    "green onion",
+    "green onions",
+    "hành lá",
+    "scallion",
+    "scallions",
+    "spring onion",
+    "spring onions"
+  ],
+  "black pepper": [
+    "black pepper",
+    "freshly-ground black pepper",
+    "ground black pepper",
+    "tiêu đen"
+  ],
+  "soy sauce": [
+    "nước tương",
+    "soy sauce",
+    "xì dầu"
+  ],
+  "vegetable oil": [
+    "dầu thực vật",
+    "dầu ăn",
+    "vegetable oil"
+  ],
+  "olive oil": [
+    "dầu ô liu",
+    "olive oil"
+  ],
+  "canola oil": [
+    "canola oil",
+    "dầu cải"
+  ],
+  "baking powder": [
+    "baking powder",
+    "bột nở"
+  ],
+  "water": [
+    "nước",
+    "water"
+  ],
+  "lime": [
+    "chanh xanh",
+    "lime",
+    "limes"
+  ],
+  "lemon": [
+    "chanh vàng",
+    "lemon",
+    "lemons"
+  ],
+  "banana": [
+    "banana",
+    "bananas",
+    "chuối"
+  ],
+  "apple": [
+    "apple",
+    "apples",
+    "táo"
+  ],
+  "coconut milk": [
+    "coconut milk",
+    "nước cốt dừa"
+  ],
+  "spaghetti": [
+    "spaghetti",
+    "mì spaghetti",
+    "mi spaghetti",
+    "mì spaghetti khô",
+    "mì ống spaghetti",
+    "dried spaghetti",
+    "dry spaghetti",
+    "uncooked spaghetti",
+    "spaghetti pasta",
+    "spaghetti noodles"
+  ]
+}

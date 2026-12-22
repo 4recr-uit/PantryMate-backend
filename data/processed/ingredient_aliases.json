@@ -3,12 +3,21 @@
     "trứng",
     "trứng gà",
     "egg",
-    "eggs"
+    "eggs",
+    "chicken egg",
+    "chicken eggs",
+    "whole egg",
+    "whole eggs",
+    "large egg",
+    "large eggs",
+    "small egg",
+    "medium eggs"
   ],
   "milk": [
     "sữa",
     "sữa tươi",
-    "milk"
+    "milk",
+    "fresh milk"
   ],
   "wheat flour": [
     "bột mì",
@@ -34,30 +43,66 @@
   "tomato": [
     "cà chua",
     "tomato",
-    "tomatoes"
+    "tomatoes",
+    "fresh tomatoes",
+    "fresh tomato",
+    "chopped fresh tomatoes",
+    "fresh chopped tomatoes",
+    "diced fresh tomatoes"
   ],
   "garlic": [
     "tỏi",
-    "garlic"
+    "garlic",
+    "garlic clove",
+    "garlic cloves",
+    "clove of garlic",
+    "cloves of garlic",
+    "chopped garlic",
+    "minced garlic",
+    "crushed garlic",
+    "fresh garlic",
+    "tỏi băm",
+    "tỏi đập dập",
+    "tép tỏi"
   ],
   "onion": [
     "hành tây",
     "onion",
-    "onions"
+    "onions",
+    "chopped onion",
+    "chopped onions",
+    "diced onion",
+    "diced onions",
+    "sliced onion",
+    "sliced onions",
+    "hành tây băm",
+    "hành tây thái lát"
   ],
   "rice": [
     "gạo",
-    "rice"
+    "rice",
+    "uncooked rice",
+    "raw rice"
   ],
   "potato": [
     "khoai tây",
     "potato",
-    "potatoes"
+    "potatoes",
+    "peeled potato",
+    "peeled potatoes",
+    "raw potatoes",
+    "diced potatoes",
+    "sliced potatoes"
   ],
   "carrot": [
     "cà rốt",
     "carrot",
-    "carrots"
+    "carrots",
+    "peeled carrots",
+    "chopped carrots",
+    "diced carrots",
+    "sliced carrots",
+    "grated carrots"
   ],
   "sugar": [
     "granulated sugar",
@@ -89,17 +134,27 @@
     "tôm",
     "shrimp",
     "prawn",
-    "prawns"
+    "prawns",
+    "shrimps",
+    "fresh shrimp",
+    "tôm tươi"
   ],
   "cucumber": [
     "dưa leo",
     "dưa chuột",
-    "cucumber"
+    "cucumber",
+    "cucumbers",
+    "sliced cucumber",
+    "chopped cucumber"
   ],
   "chicken breast": [
     "chicken breast",
     "chicken breasts",
-    "ức gà"
+    "ức gà",
+    "boneless skinless chicken breast",
+    "boneless skinless chicken breasts",
+    "skinless boneless chicken breast",
+    "ức gà không da không xương"
   ],
   "chicken thigh": [
     "chicken thigh",
@@ -109,12 +164,17 @@
   "ground pork": [
     "ground pork",
     "minced pork",
-    "thịt heo xay"
+    "thịt heo xay",
+    "pork mince",
+    "thịt lợn xay",
+    "thịt heo băm"
   ],
   "ground beef": [
     "ground beef",
     "minced beef",
-    "thịt bò xay"
+    "thịt bò xay",
+    "beef mince",
+    "thịt bò băm"
   ],
   "fish": [
     "cá",
@@ -122,25 +182,43 @@
   ],
   "salmon": [
     "cá hồi",
-    "salmon"
+    "salmon",
+    "fresh salmon",
+    "cá hồi tươi"
   ],
   "cabbage": [
     "bắp cải",
-    "cabbage"
+    "cabbage",
+    "chopped cabbage",
+    "shredded cabbage",
+    "sliced cabbage"
   ],
   "spinach": [
     "cải bó xôi",
     "rau bina",
-    "spinach"
+    "spinach",
+    "fresh spinach",
+    "spinach leaves",
+    "chopped fresh spinach",
+    "rau chân vịt"
   ],
   "mushroom": [
     "mushroom",
     "mushrooms",
-    "nấm"
+    "nấm",
+    "fresh mushrooms",
+    "sliced mushrooms",
+    "chopped mushrooms"
   ],
   "ginger": [
     "ginger",
-    "gừng"
+    "gừng",
+    "fresh ginger",
+    "grated ginger",
+    "chopped ginger",
+    "minced ginger",
+    "gừng tươi",
+    "gừng băm"
   ],
   "green onion": [
     "green onion",
@@ -149,13 +227,21 @@
     "scallion",
     "scallions",
     "spring onion",
-    "spring onions"
+    "spring onions",
+    "chopped green onions",
+    "chopped scallions",
+    "sliced scallions",
+    "hành lá cắt nhỏ"
   ],
   "black pepper": [
     "black pepper",
     "freshly-ground black pepper",
     "ground black pepper",
-    "tiêu đen"
+    "tiêu đen",
+    "black peppercorns",
+    "freshly ground black pepper",
+    "hạt tiêu đen",
+    "tiêu đen xay"
   ],
   "soy sauce": [
     "nước tương",
@@ -169,7 +255,9 @@
   ],
   "olive oil": [
     "dầu ô liu",
-    "olive oil"
+    "olive oil",
+    "dầu olive",
+    "dầu oliu"
   ],
   "canola oil": [
     "canola oil",
@@ -181,7 +269,16 @@
   ],
   "water": [
     "nước",
-    "water"
+    "water",
+    "cold water",
+    "warm water",
+    "hot water",
+    "lukewarm water",
+    "boiling water",
+    "nước lạnh",
+    "nước ấm",
+    "nước nóng",
+    "nước sôi"
   ],
   "lime": [
     "chanh xanh",
@@ -218,5 +315,862 @@
     "uncooked spaghetti",
     "spaghetti pasta",
     "spaghetti noodles"
+  ],
+  "egg yolk": [
+    "egg yolk",
+    "egg yolks",
+    "lòng đỏ trứng"
+  ],
+  "egg white": [
+    "egg white",
+    "egg whites",
+    "lòng trắng trứng"
+  ],
+  "whole milk": [
+    "whole milk",
+    "full-fat milk",
+    "sữa nguyên kem"
+  ],
+  "milk powder": [
+    "milk powder",
+    "powdered milk",
+    "dry milk",
+    "sữa bột"
+  ],
+  "condensed milk": [
+    "condensed milk",
+    "sweetened condensed milk",
+    "sữa đặc",
+    "sữa đặc có đường"
+  ],
+  "yogurt": [
+    "yogurt",
+    "yoghurt",
+    "plain yogurt",
+    "plain yoghurt",
+    "sữa chua"
+  ],
+  "cream": [
+    "cream",
+    "kem sữa"
+  ],
+  "heavy cream": [
+    "heavy cream",
+    "heavy whipping cream",
+    "kem sữa béo"
+  ],
+  "sour cream": [
+    "sour cream",
+    "kem chua"
+  ],
+  "cheddar cheese": [
+    "cheddar cheese",
+    "cheddar",
+    "grated cheddar",
+    "grated cheddar cheese",
+    "shredded cheddar",
+    "shredded cheddar cheese",
+    "sliced cheddar cheese",
+    "phô mai cheddar"
+  ],
+  "mozzarella cheese": [
+    "mozzarella cheese",
+    "mozzarella",
+    "grated mozzarella",
+    "grated mozzarella cheese",
+    "shredded mozzarella",
+    "shredded mozzarella cheese",
+    "phô mai mozzarella"
+  ],
+  "parmesan cheese": [
+    "parmesan cheese",
+    "parmesan",
+    "grated parmesan",
+    "grated parmesan cheese",
+    "freshly grated parmesan",
+    "freshly-grated parmesan",
+    "freshly grated parmesan cheese",
+    "phô mai parmesan"
+  ],
+  "cottage cheese": [
+    "cottage cheese",
+    "small curd cottage cheese",
+    "phô mai cottage"
+  ],
+  "cream cheese": [
+    "cream cheese",
+    "phô mai kem"
+  ],
+  "ricotta": [
+    "ricotta",
+    "ricotta cheese",
+    "phô mai ricotta"
+  ],
+  "feta cheese": [
+    "feta cheese",
+    "feta",
+    "phô mai feta"
+  ],
+  "macaroni": [
+    "macaroni",
+    "elbow macaroni",
+    "dry macaroni",
+    "dried macaroni",
+    "uncooked macaroni",
+    "nui macaroni",
+    "nui ống cong"
+  ],
+  "pasta": [
+    "pasta",
+    "dry pasta",
+    "dried pasta",
+    "uncooked pasta",
+    "mì pasta"
+  ],
+  "penne": [
+    "penne",
+    "penne pasta",
+    "dry penne",
+    "dried penne",
+    "mì penne"
+  ],
+  "lasagna sheets": [
+    "lasagna sheets",
+    "lasagne sheets",
+    "lasagna noodles",
+    "mì lá lasagna"
+  ],
+  "egg noodles": [
+    "egg noodles",
+    "dried egg noodles",
+    "mì trứng"
+  ],
+  "rice noodles": [
+    "rice noodles",
+    "dried rice noodles",
+    "dry rice noodles",
+    "mì gạo"
+  ],
+  "white rice": [
+    "white rice",
+    "uncooked white rice",
+    "gạo trắng"
+  ],
+  "cooked rice": [
+    "cooked rice",
+    "leftover cooked rice",
+    "cơm",
+    "cơm nguội",
+    "cơm trắng"
+  ],
+  "breadcrumbs": [
+    "breadcrumbs",
+    "bread crumbs",
+    "dry breadcrumbs",
+    "dried breadcrumbs",
+    "vụn bánh mì",
+    "bột bánh mì vụn"
+  ],
+  "panko": [
+    "panko",
+    "panko breadcrumbs",
+    "panko bread crumbs",
+    "bột chiên xù panko"
+  ],
+  "bread": [
+    "bread",
+    "bánh mì"
+  ],
+  "white bread": [
+    "white bread",
+    "white bread slices",
+    "bánh mì trắng"
+  ],
+  "cornstarch": [
+    "cornstarch",
+    "corn starch",
+    "bột bắp",
+    "tinh bột ngô"
+  ],
+  "rice flour": [
+    "rice flour",
+    "bột gạo"
+  ],
+  "oats": [
+    "oats",
+    "yến mạch"
+  ],
+  "rolled oats": [
+    "rolled oats",
+    "old-fashioned oats",
+    "yến mạch cán dẹt"
+  ],
+  "yellow onion": [
+    "yellow onion",
+    "yellow onions",
+    "chopped yellow onion",
+    "diced yellow onions",
+    "hành tây vàng"
+  ],
+  "red onion": [
+    "red onion",
+    "red onions",
+    "chopped red onion",
+    "sliced red onion",
+    "hành tây đỏ"
+  ],
+  "white onion": [
+    "white onion",
+    "white onions",
+    "chopped white onion",
+    "hành tây trắng"
+  ],
+  "bell pepper": [
+    "bell pepper",
+    "bell peppers",
+    "sweet bell pepper",
+    "ớt chuông"
+  ],
+  "red bell pepper": [
+    "red bell pepper",
+    "red bell peppers",
+    "ớt chuông đỏ"
+  ],
+  "green bell pepper": [
+    "green bell pepper",
+    "green bell peppers",
+    "ớt chuông xanh"
+  ],
+  "broccoli": [
+    "broccoli",
+    "broccoli florets",
+    "bông cải xanh",
+    "súp lơ xanh"
+  ],
+  "cauliflower": [
+    "cauliflower",
+    "cauliflower florets",
+    "súp lơ trắng",
+    "bông cải trắng"
+  ],
+  "lettuce": [
+    "lettuce",
+    "lettuce leaves",
+    "xà lách",
+    "rau xà lách"
+  ],
+  "celery": [
+    "celery",
+    "celery stalk",
+    "celery stalks",
+    "chopped celery",
+    "cần tây"
+  ],
+  "eggplant": [
+    "eggplant",
+    "eggplants",
+    "aubergine",
+    "aubergines",
+    "cà tím"
+  ],
+  "zucchini": [
+    "zucchini",
+    "courgette",
+    "courgettes",
+    "bí ngòi"
+  ],
+  "sweet potato": [
+    "sweet potato",
+    "sweet potatoes",
+    "khoai lang"
+  ],
+  "ground chicken": [
+    "ground chicken",
+    "minced chicken",
+    "thịt gà xay"
+  ],
+  "pork belly": [
+    "pork belly",
+    "thịt ba chỉ",
+    "thịt ba rọi"
+  ],
+  "bacon": [
+    "bacon",
+    "bacon strips",
+    "strips of bacon",
+    "bacon slices",
+    "thịt xông khói bacon"
+  ],
+  "ham": [
+    "ham",
+    "sliced ham",
+    "giăm bông"
+  ],
+  "tuna": [
+    "tuna",
+    "fresh tuna",
+    "cá ngừ",
+    "cá ngừ tươi"
+  ],
+  "squid": [
+    "squid",
+    "fresh squid",
+    "mực",
+    "mực tươi"
+  ],
+  "white pepper": [
+    "white pepper",
+    "ground white pepper",
+    "tiêu trắng"
+  ],
+  "garlic powder": [
+    "garlic powder",
+    "bột tỏi"
+  ],
+  "onion powder": [
+    "onion powder",
+    "bột hành tây"
+  ],
+  "chili powder": [
+    "chili powder",
+    "chilli powder",
+    "bột ớt"
+  ],
+  "paprika": [
+    "paprika",
+    "paprika powder",
+    "bột ớt paprika"
+  ],
+  "cumin": [
+    "cumin",
+    "cumin seeds",
+    "hạt thì là Ai Cập"
+  ],
+  "ground cumin": [
+    "ground cumin",
+    "cumin powder",
+    "bột thì là Ai Cập"
+  ],
+  "cinnamon": [
+    "cinnamon",
+    "quế"
+  ],
+  "ground cinnamon": [
+    "ground cinnamon",
+    "cinnamon powder",
+    "bột quế"
+  ],
+  "coriander leaves": [
+    "coriander leaves",
+    "fresh coriander leaves",
+    "cilantro",
+    "fresh cilantro",
+    "ngò rí",
+    "rau mùi"
+  ],
+  "parsley": [
+    "parsley",
+    "fresh parsley",
+    "chopped fresh parsley",
+    "mùi tây",
+    "rau mùi tây"
+  ],
+  "basil": [
+    "basil",
+    "fresh basil",
+    "basil leaves",
+    "chopped fresh basil",
+    "húng quế"
+  ],
+  "thyme": [
+    "thyme",
+    "cỏ xạ hương"
+  ],
+  "oregano": [
+    "oregano",
+    "dried oregano",
+    "lá oregano"
+  ],
+  "mayonnaise": [
+    "mayonnaise",
+    "mayo",
+    "sốt mayonnaise",
+    "xốt mayonnaise"
+  ],
+  "ketchup": [
+    "ketchup",
+    "tomato ketchup",
+    "tương cà"
+  ],
+  "tomato paste": [
+    "tomato paste",
+    "cà chua cô đặc"
+  ],
+  "tomato sauce": [
+    "tomato sauce",
+    "sốt cà chua",
+    "xốt cà chua"
+  ],
+  "spaghetti sauce": [
+    "spaghetti sauce",
+    "sốt mì spaghetti"
+  ],
+  "oyster sauce": [
+    "oyster sauce",
+    "dầu hào"
+  ],
+  "sesame oil": [
+    "sesame oil",
+    "dầu mè",
+    "dầu vừng"
+  ],
+  "coconut oil": [
+    "coconut oil",
+    "dầu dừa"
+  ],
+  "sunflower oil": [
+    "sunflower oil",
+    "dầu hướng dương"
+  ],
+  "peanut oil": [
+    "peanut oil",
+    "groundnut oil",
+    "dầu đậu phộng",
+    "dầu lạc"
+  ],
+  "unsalted butter": [
+    "unsalted butter",
+    "bơ lạt",
+    "bơ không muối"
+  ],
+  "salted butter": [
+    "salted butter",
+    "bơ mặn",
+    "bơ có muối"
+  ],
+  "peanuts": [
+    "peanuts",
+    "peanut",
+    "groundnuts",
+    "đậu phộng",
+    "lạc",
+    "hạt lạc"
+  ],
+  "peanut butter": [
+    "peanut butter",
+    "bơ đậu phộng",
+    "bơ lạc"
+  ],
+  "almonds": [
+    "almonds",
+    "almond",
+    "hạnh nhân",
+    "hạt hạnh nhân"
+  ],
+  "cashews": [
+    "cashews",
+    "cashew",
+    "cashew nuts",
+    "hạt điều"
+  ],
+  "walnuts": [
+    "walnuts",
+    "walnut",
+    "hạt óc chó"
+  ],
+  "sesame seeds": [
+    "sesame seeds",
+    "sesame seed",
+    "hạt mè",
+    "hạt vừng",
+    "mè",
+    "vừng"
+  ],
+  "chickpeas": [
+    "chickpeas",
+    "chickpea",
+    "garbanzo beans",
+    "đậu gà"
+  ],
+  "lentils": [
+    "lentils",
+    "lentil",
+    "đậu lăng"
+  ],
+  "mung beans": [
+    "mung beans",
+    "mung bean",
+    "đậu xanh"
+  ],
+  "avocado": [
+    "avocado",
+    "avocados",
+    "quả bơ",
+    "trái bơ"
+  ],
+  "orange": [
+    "orange",
+    "oranges",
+    "quả cam",
+    "trái cam"
+  ],
+  "pineapple": [
+    "pineapple",
+    "dứa",
+    "thơm",
+    "khóm"
+  ],
+  "strawberry": [
+    "strawberry",
+    "strawberries",
+    "dâu tây"
+  ],
+  "mango": [
+    "mango",
+    "mangoes",
+    "xoài"
+  ],
+  "coconut": [
+    "coconut",
+    "coconuts",
+    "quả dừa",
+    "trái dừa"
+  ],
+  "lemon juice": [
+    "lemon juice",
+    "nước cốt chanh vàng"
+  ],
+  "lime juice": [
+    "lime juice",
+    "nước cốt chanh xanh"
+  ],
+  "baking soda": [
+    "baking soda",
+    "bicarbonate of soda",
+    "sodium bicarbonate",
+    "muối nở"
+  ],
+  "yeast": [
+    "yeast",
+    "men nở"
+  ],
+  "instant yeast": [
+    "instant yeast",
+    "men nở tức thì"
+  ],
+  "active dry yeast": [
+    "active dry yeast",
+    "men khô hoạt tính"
+  ],
+  "vanilla extract": [
+    "vanilla extract",
+    "chiết xuất vani",
+    "tinh chất vani"
+  ],
+  "cocoa powder": [
+    "cocoa powder",
+    "bột ca cao",
+    "bột cacao"
+  ],
+  "powdered sugar": [
+    "powdered sugar",
+    "icing sugar",
+    "confectioners sugar",
+    "confectioners' sugar",
+    "đường bột"
+  ],
+  "brown sugar": [
+    "brown sugar",
+    "đường nâu"
+  ],
+  "honey": [
+    "honey",
+    "mật ong"
+  ],
+  "puff pastry": [
+    "puff pastry",
+    "puff pastry sheet",
+    "puff pastry sheets",
+    "bột ngàn lớp"
+  ],
+  "cayenne pepper": [
+    "cayenne pepper",
+    "ground cayenne pepper",
+    "cayenne pepper powder",
+    "ớt cayenne",
+    "bột ớt cayenne"
+  ],
+  "pepper": [
+    "pepper",
+    "tiêu",
+    "hạt tiêu"
+  ],
+  "smoked paprika": [
+    "smoked paprika",
+    "smoked paprika powder",
+    "bột paprika hun khói"
+  ],
+  "ground coriander": [
+    "ground coriander",
+    "ground coriander seeds",
+    "coriander powder",
+    "bột hạt rau mùi"
+  ],
+  "coriander seeds": [
+    "coriander seeds",
+    "coriander seed",
+    "hạt rau mùi",
+    "hạt ngò"
+  ],
+  "coriander": [
+    "coriander"
+  ],
+  "nutmeg": [
+    "nutmeg",
+    "nhục đậu khấu"
+  ],
+  "ground nutmeg": [
+    "ground nutmeg",
+    "nutmeg powder",
+    "bột nhục đậu khấu"
+  ],
+  "ground ginger": [
+    "ground ginger",
+    "ginger powder",
+    "powdered ginger",
+    "bột gừng"
+  ],
+  "dried rosemary": [
+    "dried rosemary",
+    "dry rosemary",
+    "hương thảo khô",
+    "lá hương thảo khô"
+  ],
+  "fresh rosemary": [
+    "fresh rosemary",
+    "hương thảo tươi",
+    "lá hương thảo tươi"
+  ],
+  "dried thyme": [
+    "dried thyme",
+    "dry thyme",
+    "cỏ xạ hương khô"
+  ],
+  "bay leaf": [
+    "bay leaf",
+    "bay leaves",
+    "dried bay leaves",
+    "lá nguyệt quế",
+    "lá nguyệt quế khô"
+  ],
+  "turmeric": [
+    "turmeric",
+    "nghệ"
+  ],
+  "ground turmeric": [
+    "ground turmeric",
+    "turmeric powder",
+    "powdered turmeric",
+    "bột nghệ"
+  ],
+  "ground cloves": [
+    "ground cloves",
+    "clove powder",
+    "bột đinh hương"
+  ],
+  "cloves": [
+    "cloves",
+    "whole cloves",
+    "đinh hương"
+  ],
+  "red pepper flakes": [
+    "red pepper flakes",
+    "crushed red pepper",
+    "chili flakes",
+    "chilli flakes",
+    "ớt khô nghiền",
+    "ớt vảy"
+  ],
+  "curry powder": [
+    "curry powder",
+    "bột cà ri"
+  ],
+  "garam masala": [
+    "garam masala",
+    "bột garam masala",
+    "gia vị garam masala"
+  ],
+  "berbere spice blend": [
+    "berbere spice blend",
+    "berbere",
+    "berbere spice",
+    "gia vị berbere"
+  ],
+  "worcestershire sauce": [
+    "worcestershire sauce",
+    "worcester sauce",
+    "sốt worcestershire",
+    "xốt worcestershire"
+  ],
+  "dijon mustard": [
+    "dijon mustard",
+    "mù tạt dijon",
+    "sốt mù tạt dijon"
+  ],
+  "mustard powder": [
+    "mustard powder",
+    "ground mustard",
+    "dry mustard powder",
+    "bột mù tạt"
+  ],
+  "vinegar": [
+    "vinegar",
+    "giấm",
+    "dấm"
+  ],
+  "apple cider vinegar": [
+    "apple cider vinegar",
+    "cider vinegar",
+    "giấm táo",
+    "dấm táo"
+  ],
+  "white vinegar": [
+    "white vinegar",
+    "distilled white vinegar",
+    "giấm trắng"
+  ],
+  "rice vinegar": [
+    "rice vinegar",
+    "rice wine vinegar",
+    "giấm gạo"
+  ],
+  "chicken broth": [
+    "chicken broth",
+    "nước dùng gà",
+    "nước luộc gà"
+  ],
+  "chicken stock": [
+    "chicken stock",
+    "nước hầm xương gà"
+  ],
+  "beef broth": [
+    "beef broth",
+    "nước dùng bò"
+  ],
+  "vegetable broth": [
+    "vegetable broth",
+    "nước dùng rau củ"
+  ],
+  "oil": [
+    "oil",
+    "cooking oil",
+    "dầu dùng để nấu ăn"
+  ],
+  "extra virgin olive oil": [
+    "extra virgin olive oil",
+    "extra-virgin olive oil",
+    "evoo",
+    "dầu ô liu nguyên chất extra virgin"
+  ],
+  "margarine": [
+    "margarine",
+    "bơ thực vật"
+  ],
+  "shortening": [
+    "shortening",
+    "vegetable shortening",
+    "mỡ thực vật shortening"
+  ],
+  "ghee": [
+    "ghee",
+    "bơ ghee"
+  ],
+  "buttermilk": [
+    "buttermilk",
+    "sữa bơ buttermilk"
+  ],
+  "whipping cream": [
+    "whipping cream",
+    "kem tươi whipping cream"
+  ],
+  "evaporated milk": [
+    "evaporated milk",
+    "unsweetened evaporated milk",
+    "sữa cô đặc không đường"
+  ],
+  "caster sugar": [
+    "caster sugar",
+    "castor sugar",
+    "superfine sugar",
+    "đường hạt mịn"
+  ],
+  "dark brown sugar": [
+    "dark brown sugar",
+    "đường nâu đậm"
+  ],
+  "light brown sugar": [
+    "light brown sugar",
+    "đường nâu nhạt"
+  ],
+  "packed brown sugar": [
+    "packed brown sugar",
+    "đường nâu nén chặt"
+  ],
+  "molasses": [
+    "molasses",
+    "mật rỉ đường",
+    "rỉ mật"
+  ],
+  "vanilla": [
+    "vanilla",
+    "vani"
+  ],
+  "vanilla essence": [
+    "vanilla essence",
+    "hương vani"
+  ],
+  "cream of tartar": [
+    "cream of tartar",
+    "bột cream of tartar",
+    "potassium bitartrate"
+  ],
+  "chocolate chips": [
+    "chocolate chips",
+    "chocolate morsels",
+    "sô cô la chip",
+    "socola chip"
+  ],
+  "self-raising flour": [
+    "self-raising flour",
+    "self raising flour",
+    "self-rising flour",
+    "self rising flour",
+    "bột mì tự nở",
+    "bột mì có sẵn chất tạo nở"
+  ],
+  "kosher salt": [
+    "kosher salt",
+    "muối kosher"
+  ],
+  "raisins": [
+    "raisins",
+    "raisin",
+    "dried grapes",
+    "nho khô"
+  ],
+  "dehydrated lemon peel": [
+    "dehydrated lemon peel",
+    "dried lemon peel",
+    "vỏ chanh vàng khô"
+  ],
+  "lemon zest": [
+    "lemon zest",
+    "grated lemon zest",
+    "vỏ chanh vàng bào"
+  ],
+  "lime zest": [
+    "lime zest",
+    "grated lime zest",
+    "vỏ chanh xanh bào"
   ]
 }

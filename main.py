@@ -118,6 +118,20 @@ def suggest(request: RecipeSuggestRequest):
             for item in request.ingredients
         ]
 
+        print("\n========== REQUEST DEBUG ==========")
+
+        for item in inventory:
+            print(
+                "Name:", item["name"],
+                "| Quantity:", item["quantity"],
+                "| Unit:", item["unit"],
+                "| Expiry:", item["daysUntilExpiry"]
+        )
+
+        print("Language:", request.language)
+        print("Use AI:", request.useAI)
+        print("========== END DEBUG ==========\n")
+
         # Retrieval + Ranking
         result = suggest_recipes(
             inventory,

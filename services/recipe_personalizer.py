@@ -81,37 +81,97 @@ def build_waste_reduction(
     language
 ):
 
-    details = {}
+    verified = {}
+    unverified = {}
+
+    # ====================================
+    # CLASSIFY URGENT INGREDIENTS
+    # ====================================
 
     for ingredient in recipe["ingredients"]:
 
         canonical = ingredient["canonicalName"]
 
+        status = ingredient["status"]
+
         if canonical not in urgent:
             continue
 
-        if ingredient["status"] not in [
-            "sufficient",
-            "insufficient"
-        ]:
-            continue
-
-        details[canonical] = {
+        detail = {
             "name": ingredient["name"],
             "daysUntilExpiry": urgent[canonical]
         }
 
-    details = sorted(
-        details.values(),
+        if status in [
+            "sufficient",
+            "insufficient"
+        ]:
+
+            verified[canonical] = detail
+
+        elif status in [
+            "incompatible_unit",
+            "unknown_quantity"
+        ]:
+
+            unverified[canonical] = {
+                **detail,
+                "reason": status
+            }
+
+    # Nếu cùng một nguyên liệu có mục cần xác nhận,
+    # ưu tiên thông báo thận trọng cho người dùng.
+    for canonical in unverified:
+
+        verified.pop(canonical, None)
+
+    # ====================================
+    # SORT BY EXPIRY
+    # ====================================
+
+    verified_details = sorted(
+        verified.values(),
         key=lambda item: item["daysUntilExpiry"]
     )
 
-    names = [
+    unverified_details = sorted(
+        unverified.values(),
+        key=lambda item: item["daysUntilExpiry"]
+    )
+
+    urgent_names = [
         item["name"]
-        for item in details
+        for item in verified_details
     ]
 
-    if not details:
+    # Kết hợp hai nhóm để xác định nguyên liệu
+    # cần được ưu tiên nhắc đến nhất.
+    all_urgent = [
+        {
+            **item,
+            "verified": True
+        }
+        for item in verified_details
+    ] + [
+        {
+            **item,
+            "verified": False
+        }
+        for item in unverified_details
+    ]
+
+    all_urgent.sort(
+        key=lambda item: (
+            item["daysUntilExpiry"],
+            not item["verified"]
+        )
+    )
+
+    # ====================================
+    # NO URGENT INGREDIENTS
+    # ====================================
+
+    if not all_urgent:
 
         tip = (
             "No matched ingredients nearing expiry."
@@ -121,24 +181,47 @@ def build_waste_reduction(
 
     else:
 
-        first = details[0]
+        first = all_urgent[0]
 
         name = first["name"]
 
         days = first["daysUntilExpiry"]
+
+        is_verified = first["verified"]
+
+        # ====================================
+        # ENGLISH
+        # ====================================
 
         if language == "en":
 
             expiry_text = (
                 "expires today"
                 if days == 0
-                else f"expires in {days} day{'s' if days != 1 else ''}"
+                else (
+                    f"expires in {days} "
+                    f"day{'s' if days != 1 else ''}"
+                )
             )
 
-            tip = (
-                f"Prioritize {name}, as a matching "
-                f"batch {expiry_text}."
-            )
+            if is_verified:
+
+                tip = (
+                    f"Prioritize {name}, as a matching "
+                    f"batch {expiry_text}."
+                )
+
+            else:
+
+                tip = (
+                    f"{name.capitalize()} {expiry_text}. "
+                    "Confirm the quantity and unit "
+                    "before cooking."
+                )
+
+        # ====================================
+        # VIETNAMESE
+        # ====================================
 
         else:
 
@@ -148,14 +231,28 @@ def build_waste_reduction(
                 else f"chỉ còn {days} ngày đến hạn"
             )
 
-            tip = (
-                f"Ưu tiên sử dụng lô {name} "
-                f"{expiry_text}."
-            )
+            if is_verified:
+
+                tip = (
+                    f"Ưu tiên sử dụng lô {name} "
+                    f"{expiry_text}."
+                )
+
+            else:
+
+                tip = (
+                    f"{name.capitalize()} {expiry_text}. "
+                    "Hãy kiểm tra lại số lượng và "
+                    "đơn vị trước khi chế biến."
+                )
 
     return {
-        "urgentIngredients": names,
-        "urgentIngredientDetails": details,
+        "urgentIngredients": urgent_names,
+
+        "urgentIngredientDetails": verified_details,
+
+        "unverifiedUrgentIngredients": unverified_details,
+
         "tip": tip
     }
 
@@ -300,11 +397,16 @@ def build_ai_reason(facts, focus, language):
             )
 
         if needs_review > 0:
+            if needs_review == 1:
 
-            sentences.append(
-                f"{needs_review} ingredient entries "
-                f"require confirmation."
-            )
+                sentences.append(
+                    "1 ingredient entry requires confirmation."
+                )
+            else:
+                sentences.append(
+                    f"{needs_review} ingredient entries "
+                    "require confirmation."
+                )
 
     # ====================================
     # VIETNAMESE RESPONSE
@@ -618,6 +720,42 @@ Rules:
                 language
             )
         )
+
+        unverified_urgent = recipe["wasteReduction"][
+            "unverifiedUrgentIngredients"
+        ]
+
+        if unverified_urgent:
+
+            names = join_names(
+                [
+                    item["name"]
+                    for item in unverified_urgent
+                ],
+                language
+            )
+
+            if language == "en":
+
+                verb = (
+                    "is"
+                    if len(unverified_urgent) == 1
+                    else "are"
+                )
+
+                reason += (
+                    f" {names.capitalize()} {verb} "
+                    "nearing expiry, but the usable "
+                    "quantity requires confirmation."
+                )
+
+            else:
+
+                reason += (
+                    f" {names.capitalize()} đang sắp hết hạn, "
+                    "nhưng cần xác nhận lại định lượng "
+                    "trước khi chế biến."
+                )
 
         recipe["aiReason"] = reason
 
