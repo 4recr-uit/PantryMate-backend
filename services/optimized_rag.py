@@ -27,7 +27,7 @@ DB_PATH = BASE_DIR / "data/chroma_db"
 
 EMBEDDING_MODEL = "qwen3-embedding:0.6b"
 
-TOP_K = 3
+TOP_K = 12
 
 CANDIDATE_LIMIT = 500
 
@@ -71,10 +71,13 @@ def uses_priority_ingredient(
     )
 
 
-def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
+def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=TOP_K):
 
     if language not in ("vi", "en"):
         raise ValueError("Unsupported recipe language")
+
+    if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 20:
+        raise ValueError("Recipe limit must be between 1 and 20")
 
     excluded_ingredients = excluded_ingredients or []
     exclusion_pattern = build_exclusion_patterns(
@@ -331,7 +334,7 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
 
             ranked.append(result)
 
-        # Tìm thêm ứng viên nếu chưa đủ 3 món
+        # Tìm thêm ứng viên nếu chưa đủ số món yêu cầu
         has_priority_candidate = any(
         uses_priority_ingredient(item, priority_names)
             for item in ranked
@@ -340,7 +343,7 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
         if candidate_limit >= total_indexed:
             break
 
-        if len(ranked) >= TOP_K and (
+        if len(ranked) >= limit and (
             not priority_names
             or has_priority_candidate
         ):
@@ -369,7 +372,7 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
             and item["scores"]["mainIngredientScore"] > 0
             ]
 
-    # Nếu đủ 3 món chứa nguyên liệu chính,
+    # Nếu đủ số món yêu cầu chứa nguyên liệu chính,
     # chỉ chọn trong nhóm đó.
 
     # ====================================
@@ -411,7 +414,7 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
 
     selection_pool = (
         main_candidates
-        if len(main_candidates) >= TOP_K
+        if len(main_candidates) >= limit
         else ranked
         )
 
@@ -430,7 +433,7 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
             if item["recipe"]["id"] not in selected_ids
             ]
 
-        if len(remaining) < TOP_K - 1:
+        if len(remaining) < limit - 1:
 
             remaining = [
                 item for item in ranked
@@ -440,14 +443,15 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None):
         selected.extend(
             select_diverse_recipes(
                 remaining,
-                limit=TOP_K - 1
+                limit=limit - 1,
+                seed=selected
                 )
             )
 
     else:
         selected = select_diverse_recipes(
             selection_pool,
-            limit=TOP_K
+            limit=limit
             )
 
     print(

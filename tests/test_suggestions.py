@@ -1,0 +1,94 @@
+import contextlib
+import importlib
+import io
+import json
+import sys
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+
+class SuggestionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Only external vector/embedding services are mocked; ranking and
+        # ingredient matching run against the real, unchanged recipe catalog.
+        cls.collection = Mock()
+        cls.external = patch.dict(sys.modules, {
+            "chromadb": SimpleNamespace(PersistentClient=Mock(return_value=SimpleNamespace(
+                get_collection=Mock(return_value=cls.collection)))),
+            "ollama": SimpleNamespace(embed=Mock(return_value=SimpleNamespace(embeddings=[[0.1]]))),
+        })
+        cls.external.start()
+        cls.rag = importlib.import_module("services.optimized_rag")
+        cls.ranker = importlib.import_module("services.recipe_ranker")
+        cls.catalog = json.loads(cls.rag.DATA_FILE.read_text(encoding="utf-8"))
+        ids = [recipe["id"] for recipe in cls.catalog]
+        cls.collection.count.return_value = len(ids)
+        cls.collection.query.side_effect = lambda **kw: {
+            "ids": [ids[:kw["n_results"]]],
+            "distances": [[0.5] * min(kw["n_results"], len(ids))],
+        }
+        cls.inventory = [
+            {"name": name, "quantity": amount, "unit": unit, "daysUntilExpiry": days}
+            for name, amount, unit, days in [
+                ("Onion", 3, "piece", 7), ("Tomato", 6, "piece", 8),
+                ("Chicken breast", 500, "g", 8), ("Beef", 300, "g", 8),
+                ("Pork", 500, "g", 8), ("Shrimp", 300, "g", 8),
+                ("Rice", 1, "kg", 8), ("Egg", 6, "piece", 8),
+                ("Milk", 1000, "ml", 8), ("Butter", 50, "g", 8),
+                ("Soy sauce", 200, "ml", 8), ("Broccoli", 300, "g", 8),
+                ("Tofu", 400, "g", 8), ("Carrot", 300, "g", 8),
+                ("Olive oil", 300, "ml", 8), ("Wheat flour", 500, "g", 8),
+            ]
+        ]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.external.stop()
+
+    def suggest(self, **kwargs):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return self.rag.suggest_recipes(self.inventory, language="en", **kwargs)["recipes"]
+
+    def test_default_returns_twelve_unique_recipes(self):
+        recipes = self.suggest()
+        self.assertEqual(12, len(recipes))
+        self.assertEqual(12, len({r["sourceRecipeId"] for r in recipes}))
+        self.assertTrue(all(r["steps"] and r["ingredients"] for r in recipes))
+        self.assertTrue(any("onion" in r["matchedInventoryNames"] for r in recipes))
+        self.assertGreater(len({n for r in recipes for n in r["matchedInventoryNames"]}), 3)
+
+    def test_requested_limits(self):
+        for limit in (1, 5, 20):
+            with self.subTest(limit=limit):
+                self.assertEqual(limit, len(self.suggest(limit=limit)))
+
+    def test_invalid_limits(self):
+        for limit in (0, 21, True, 1.5):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                self.suggest(limit=limit)
+
+    def test_exclusions_still_apply(self):
+        recipes = self.suggest(excluded_ingredients=["onion"])
+        self.assertEqual(12, len(recipes))
+        self.assertTrue(all("onion" not in r["matchedInventoryNames"] for r in recipes))
+
+    def test_empty_inventory_does_not_fill_with_unrelated_recipes(self):
+        self.assertEqual({"recipes": []}, self.rag.suggest_recipes([], language="en"))
+
+    def test_diversity_accounts_for_priority_recipe_and_deduplicates(self):
+        def item(id, matched):
+            return {"recipe": {"id": id, "category": "main"},
+                    "scores": {"finalScore": 0.5}, "matchedInventoryNames": [matched]}
+        priority = item("priority", "onion")
+        onion = item("onion", "onion")
+        beef = item("beef", "beef")
+        selected = self.ranker.select_diverse_recipes(
+            [priority, onion, beef, beef], limit=3, seed=[priority])
+        self.assertEqual(["beef", "onion"], [r["recipe"]["id"] for r in selected])
+
+
+if __name__ == "__main__":
+    unittest.main()

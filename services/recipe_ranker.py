@@ -349,11 +349,20 @@ def rank_recipe(recipe, inventory, semantic_score):
     }
 
 
-def select_diverse_recipes(ranked, limit=3):
+def select_diverse_recipes(ranked, limit=12, seed=None):
 
     remaining = list(ranked)
     selected = []
-    used_categories = set()
+    seed = seed or []
+    used_categories = {
+        item["recipe"].get("category") for item in seed
+        if item["recipe"].get("category")
+    }
+    used_ingredients = {
+        name for item in seed for name in item.get("matchedInventoryNames", [])
+    }
+    seen_ids = {item["recipe"]["id"] for item in seed}
+    remaining = [item for item in remaining if item["recipe"]["id"] not in seen_ids]
 
     while remaining and len(selected) < limit:
 
@@ -367,6 +376,10 @@ def select_diverse_recipes(ranked, limit=3):
             if category and category in used_categories:
                 score -= 0.12
 
+            matched = set(item.get("matchedInventoryNames", []))
+            if matched:
+                score -= 0.08 * len(matched & used_ingredients) / len(matched)
+
             return score
 
         best = max(
@@ -375,7 +388,11 @@ def select_diverse_recipes(ranked, limit=3):
         )
 
         selected.append(best)
-        remaining.remove(best)
+        remaining = [
+            item for item in remaining
+            if item["recipe"]["id"] != best["recipe"]["id"]
+        ]
+        used_ingredients.update(best.get("matchedInventoryNames", []))
 
         category = best["recipe"].get("category")
 

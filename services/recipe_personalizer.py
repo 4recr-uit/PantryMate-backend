@@ -655,7 +655,7 @@ Rules:
             options={
                 "temperature": 0.1,
                 "num_ctx": 4096,
-                "num_predict": 128,
+                "num_predict": max(128, len(recipes) * 24),
                 "num_thread": 4
             },
 

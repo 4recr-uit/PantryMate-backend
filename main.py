@@ -53,6 +53,8 @@ class RecipeSuggestRequest(BaseModel):
         max_length=100
     )
 
+    limit: int = Field(default=12, ge=1, le=20)
+
     useAI: bool = False
 
     language: Literal["vi", "en"] = "vi"
@@ -122,7 +124,8 @@ def suggest(request: RecipeSuggestRequest):
         result = suggest_recipes(
             inventory,
             language=request.language,
-            excluded_ingredients=request.excludedIngredients
+            excluded_ingredients=request.excludedIngredients,
+            limit=request.limit
         )
 
         # AI Personalization là tùy chọn
