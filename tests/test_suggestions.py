@@ -57,7 +57,7 @@ class SuggestionTests(unittest.TestCase):
         self.assertEqual(3, len(recipes))
         self.assertEqual(3, len({r["sourceRecipeId"] for r in recipes}))
         self.assertTrue(all(r["steps"] and r["ingredients"] for r in recipes))
-        self.assertTrue(any("onion" in r["matchedInventoryNames"] for r in recipes))
+        self.assertIn("onion", recipes[0]["matchedInventoryNames"])
         self.assertGreater(len({n for r in recipes for n in r["matchedInventoryNames"]}), 3)
 
     def test_rotation_and_fallback(self):
@@ -90,6 +90,36 @@ class SuggestionTests(unittest.TestCase):
         self.assertIs(select([poor, ready], limit=1)[0], ready)
         self.assertIs(select([ready, urgent], limit=1)[0], urgent)
         self.assertIs(select([poor, urgent], limit=1)[0], urgent)
+
+    def test_reserved_slot_survives_high_scores_and_rotation(self):
+        def dish(key, score, urgency=0, missing=0):
+            return {
+                "recipe": {"id": key},
+                "expiryPriority": (bool(urgency), urgency),
+                "matching": {"missingIngredients": ["x"] * missing},
+                "scores": {"finalScore": score, "ingredientScore": 0.6},
+            }
+
+        regular = [dish(str(i), 0.95) for i in range(4)]
+        poor = dish("poor", 0.3, 8, 6)
+        good = dish("good", 0.25, 7, 1)
+        alternate = dish("alternate", 0.2, 6, 2)
+        pool = regular + [poor, good, alternate]
+        select = self.rag.select_suggestions
+        first = select(pool, set(), 3)
+        self.assertIs(first[0], good)
+        self.assertEqual(3, len({r["recipe"]["id"] for r in first}))
+        self.assertIs(select(pool, {"good"}, 3)[0], alternate)
+        self.assertIs(select(regular + [good], {"good"}, 3)[0], good)
+        self.assertEqual([poor], select(regular + [poor], set(), 1))
+        self.assertEqual(3, len(select(regular, set(), 3)))
+
+    def test_unverified_exact_match_but_not_substitution(self):
+        ingredient = {"canonicalName": "potato", "status": "incompatible_unit"}
+        item = {"matching": {"ingredients": [ingredient]}}
+        self.assertEqual((False, 7), self.rag.expiry_priority(item, {"potato": 1}))
+        ingredient.update(status="unknown_quantity", reviewReason="possible_substitution")
+        self.assertEqual((False, 0), self.rag.expiry_priority(item, {"potato": 1}))
 
     def test_requested_limits(self):
         for limit in (1, 5, 20):

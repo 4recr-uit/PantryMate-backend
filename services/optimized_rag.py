@@ -59,6 +59,39 @@ def expiry_priority(item, expiry_days):
     return max(matches, default=(False, 0))
 
 
+def good_pantry_fit(item):
+    return (item["scores"]["ingredientScore"] >= 0.5
+            and len(item["matching"]["missingIngredients"]) <= 2)
+
+
+def select_suggestions(ranked, previous, limit):
+    # Reserve one slot even if the best urgent dish misses the overall top K.
+    urgent = [item for item in ranked if item["expiryPriority"][1] > 0]
+    selected = []
+    if urgent:
+        def urgent_key(item):
+            verified, urgency = item["expiryPriority"]
+            scores = item["scores"]
+            return (
+                item["recipe"]["id"] not in previous,
+                good_pantry_fit(item),
+                verified,
+                scores["finalScore"] + 0.015 * urgency,
+                -len(item["matching"]["missingIngredients"]),
+                scores["ingredientScore"],
+            )
+
+        selected.append(max(urgent, key=urgent_key))
+
+    # The reserved dish also seeds the diversity and duplicate checks.
+    for repeat in (False, True):
+        if len(selected) >= limit:
+            break
+        pool = [item for item in ranked if (item["recipe"]["id"] in previous) == repeat]
+        selected.extend(select_diverse_recipes(pool, limit=limit - len(selected), seed=selected))
+    return selected
+
+
 def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=TOP_K, previous_recipe_ids=None):
 
     if language not in ("vi", "en"):
@@ -313,8 +346,7 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=T
         if candidate_limit >= total_indexed or (
             len(fresh) >= limit and (not nearest or any(
                 item["expiryPriority"] == (True, nearest)
-                and item["scores"]["ingredientScore"] >= 0.5
-                and len(item["matching"]["missingIngredients"]) <= 2
+                and good_pantry_fit(item)
                 for item in fresh
             ))
         ):
@@ -332,13 +364,7 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=T
     # 6. HYBRID RANKING
     # =============================
 
-    # Only repeat previous dishes when there are too few unseen matches.
-    selected = []
-    for repeat in (False, True):
-        pool = [item for item in ranked if (item["recipe"]["id"] in previous) == repeat]
-        selected.extend(select_diverse_recipes(pool, limit=limit - len(selected), seed=selected))
-        if len(selected) >= limit:
-            break
+    selected = select_suggestions(ranked, previous, limit)
 
     print(
         "Selected recipes:",
