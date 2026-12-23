@@ -68,8 +68,28 @@ class SuggestionTests(unittest.TestCase):
         all_ids = [r["id"] for r in self.catalog]
         self.assertEqual(3, len(self.suggest(previous_recipe_ids=all_ids)))
 
-    def test_urgent_first(self):
-        self.assertIn("onion", self.suggest()[0]["matchedInventoryNames"])
+    def test_expiry_helps_comparable_recipes_without_overriding_pantry_fit(self):
+        inventory = [
+            {"name": name, "quantity": 1, "unit": "piece", "daysUntilExpiry": days}
+            for name, days in [("onion", 1), ("tomato", 10), ("carrot", 10)]
+        ]
+
+        def candidate(key, names):
+            recipe = {"id": key, "nameEn": key, "ingredients": [
+                {"nameEn": name, "quantity": 1, "unit": "piece"} for name in names
+            ]}
+            item = self.ranker.rank_recipe(recipe, inventory, 0.5)
+            item["expiryPriority"] = self.rag.expiry_priority(item, {"onion": 1})
+            return item
+
+        poor = candidate("poor", ["onion", "apple", "pear", "potato", "lemon"])
+        ready = candidate("ready", ["tomato", "carrot"])
+        urgent = candidate("urgent", ["onion", "carrot"])
+        select = self.ranker.select_diverse_recipes
+        self.assertEqual(4, len(poor["matching"]["missingIngredients"]))
+        self.assertIs(select([poor, ready], limit=1)[0], ready)
+        self.assertIs(select([ready, urgent], limit=1)[0], urgent)
+        self.assertIs(select([poor, urgent], limit=1)[0], urgent)
 
     def test_requested_limits(self):
         for limit in (1, 5, 20):

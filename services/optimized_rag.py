@@ -261,6 +261,7 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=T
     )
 
     ranked = []
+    evaluated = set()
 
     while True:
 
@@ -270,18 +271,20 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=T
             include=["distances"]
         )
 
-        ranked = []
-
         for recipe_id, distance in zip(
             search_results["ids"][0],
             search_results["distances"][0]
         ):
 
             # Chỉ sử dụng công thức trong catalog
-            if recipe_id not in recipe_map:
+            if recipe_id not in recipe_map or recipe_id in evaluated:
                 continue
+            evaluated.add(recipe_id)
 
             recipe = recipe_map[recipe_id]
+            steps = recipe.get("stepsVi") or recipe.get("stepsEn") or []
+            if not any(isinstance(step, str) and step.strip() for step in steps):
+                continue
 
             semantic_score = max(
                 0,
@@ -305,11 +308,14 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=T
             ranked.append(result)
 
         fresh = [item for item in ranked if item["recipe"]["id"] not in previous]
-        # Expand retrieval when the nearest batch or enough new matches are absent.
+        # Keep searching if the nearest batch only appears in poor pantry matches.
         nearest = 8 - min(expiry_days.values()) if expiry_days else 0
         if candidate_limit >= total_indexed or (
             len(fresh) >= limit and (not nearest or any(
-                item["expiryPriority"] == (True, nearest) for item in fresh
+                item["expiryPriority"] == (True, nearest)
+                and item["scores"]["ingredientScore"] >= 0.5
+                and len(item["matching"]["missingIngredients"]) <= 2
+                for item in fresh
             ))
         ):
             break

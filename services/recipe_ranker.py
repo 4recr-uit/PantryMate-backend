@@ -60,8 +60,8 @@ def calculate_expiry_score(recipe, inventory):
         for item in urgent_items:
 
             urgency = (
-                EXPIRY_THRESHOLD - item["daysUntilExpiry"]
-            ) / EXPIRY_THRESHOLD
+                EXPIRY_THRESHOLD + 1 - item["daysUntilExpiry"]
+            ) / (EXPIRY_THRESHOLD + 1)
 
             total_weight += urgency
 
@@ -287,15 +287,6 @@ def rank_recipe(recipe, inventory, semantic_score):
     if main_score is None:
         main_score = query_score
 
-    final_score = (
-        0.25 * query_score
-        + 0.25 * main_score
-        + 0.15 * ingredient_score
-        + 0.20 * expiry_score
-        + 0.10 * quantity_score
-        + 0.05 * semantic_score
-    )
-
     missing_count = len(
         matching["missingIngredients"]
     )
@@ -315,14 +306,21 @@ def rank_recipe(recipe, inventory, semantic_score):
 
     missing_penalty = min(
         0.30,
-        0.10 * missing_ratio
-        + 0.015 * missing_count
-        + 0.01 * review_count
+        0.10 * missing_ratio + 0.025 * missing_count + 0.01 * review_count
     )
 
+    # Reward urgent batches in proportion to how much of the recipe is usable.
+    pantry_fit = (ingredient_score + quantity_score) / 2
+    expiry_bonus = 0.15 * expiry_score * pantry_fit / (1 + 0.25 * missing_count)
     final_score = max(
         0,
-        final_score - missing_penalty
+        0.20 * query_score
+        + 0.15 * main_score
+        + 0.25 * ingredient_score
+        + 0.20 * quantity_score
+        + 0.05 * semantic_score
+        + expiry_bonus
+        - missing_penalty
     )
 
     return {
@@ -380,8 +378,7 @@ def select_diverse_recipes(ranked, limit=3, seed=None):
             if matched:
                 score -= 0.08 * len(matched & used_ingredients) / len(matched)
 
-            # Rank soonest expiry first, then break ties by relevance and diversity.
-            return item.get("expiryPriority", (False, 0)), score
+            return score, item.get("expiryPriority", (False, 0))
 
         best = max(
             remaining,
