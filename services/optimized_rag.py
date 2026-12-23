@@ -46,17 +46,27 @@ collection = client.get_collection(
     embedding_function=None
 )
 
+# PantryMate flags inventory with 0-3 days left. Days 4-7 are a fallback.
+ALERT_DAYS = 3
+EXPIRY_WINDOW = 7
+
+
+def in_alert_window(urgency):
+    return urgency >= EXPIRY_WINDOW + 1 - ALERT_DAYS
+
+
 def expiry_priority(item, expiry_days):
     # Prefer verified matches. Never count a possible substitution as an exact match.
     matches = [
         (ingredient["status"] in ("sufficient", "insufficient"),
-         8 - expiry_days[ingredient["canonicalName"]])
+         EXPIRY_WINDOW + 1 - expiry_days[ingredient["canonicalName"]])
         for ingredient in item["matching"]["ingredients"]
         if ingredient["canonicalName"] in expiry_days
         and ingredient["status"] in ("sufficient", "insufficient", "unknown_quantity", "incompatible_unit")
         and ingredient.get("reviewReason") != "possible_substitution"
     ]
-    return max(matches, default=(False, 0))
+    return max(matches, default=(False, 0),
+               key=lambda match: (in_alert_window(match[1]), match[0], match[1]))
 
 
 def good_pantry_fit(item):
@@ -73,6 +83,7 @@ def select_suggestions(ranked, previous, limit):
             verified, urgency = item["expiryPriority"]
             scores = item["scores"]
             return (
+                in_alert_window(urgency),
                 item["recipe"]["id"] not in previous,
                 good_pantry_fit(item),
                 verified,
@@ -134,7 +145,7 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=T
     previous = set(previous_recipe_ids or [])
     expiry_days = {}
     for item in available:
-        if item["daysUntilExpiry"] <= 7:
+        if item["daysUntilExpiry"] <= EXPIRY_WINDOW:
             expiry_days.setdefault(normalize_name(item["name"]), item["daysUntilExpiry"])
 
     # =============================
@@ -342,7 +353,7 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=T
 
         fresh = [item for item in ranked if item["recipe"]["id"] not in previous]
         # Keep searching if the nearest batch only appears in poor pantry matches.
-        nearest = 8 - min(expiry_days.values()) if expiry_days else 0
+        nearest = EXPIRY_WINDOW + 1 - min(expiry_days.values()) if expiry_days else 0
         if candidate_limit >= total_indexed or (
             len(fresh) >= limit and (not nearest or any(
                 item["expiryPriority"] == (True, nearest)

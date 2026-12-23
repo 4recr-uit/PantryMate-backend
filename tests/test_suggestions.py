@@ -114,6 +114,33 @@ class SuggestionTests(unittest.TestCase):
         self.assertEqual([poor], select(regular + [poor], set(), 1))
         self.assertEqual(3, len(select(regular, set(), 3)))
 
+    def test_alert_window_precedes_score_and_rotation(self):
+        def dish(name, score, days):
+            ingredient = {"canonicalName": name, "status": "sufficient"}
+            item = {"recipe": {"id": name}, "scores": {"finalScore": score, "ingredientScore": 0.8},
+                    "matching": {"ingredients": [ingredient], "missingIngredients": []}}
+            item["expiryPriority"] = self.rag.expiry_priority(item, {name: days})
+            return item
+
+        later = dish("lemon", 0.99, 4)
+        soon = dish("soy sauce", 0.1, 3)
+        self.assertIs(self.rag.select_suggestions([later, soon], {"soy sauce"}, 1)[0], soon)
+        self.assertIs(self.rag.select_suggestions([later], set(), 1)[0], later)
+
+    def test_cucumber_and_soy_sauce_with_many_five_day_items(self):
+        names = ("cucumber, soy sauce, onion, tomato, cheese, olive oil, lemon, wheat flour, oil, "
+                 "chicken breast, rice, milk, butter, eggs, beef, pork, shrimp, carrot, pasta, mushroom, "
+                 "broccoli, salmon, tofu, cabbage, bell pepper, zucchini, ginger, vinegar, honey, black pepper")
+        self.inventory = [
+            {"name": name, "quantity": 200 if i == 1 else 5, "unit": "ml" if i == 1 else "piece",
+             "daysUntilExpiry": (1, 2)[i] if i < 2 else 5}
+            for i, name in enumerate(names.split(", "))
+        ]
+        with contextlib.redirect_stdout(io.StringIO()):
+            dishes = self.rag.suggest_recipes(self.inventory, language="vi")["recipes"]
+        self.assertEqual(3, len(dishes))
+        self.assertTrue({"cucumber", "soy sauce"}.intersection(dishes[0]["matchedInventoryNames"]))
+
     def test_unverified_exact_match_but_not_substitution(self):
         ingredient = {"canonicalName": "potato", "status": "incompatible_unit"}
         item = {"matching": {"ingredients": [ingredient]}}
