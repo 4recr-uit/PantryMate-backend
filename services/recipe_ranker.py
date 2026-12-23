@@ -349,7 +349,7 @@ def rank_recipe(recipe, inventory, semantic_score):
     }
 
 
-def select_diverse_recipes(ranked, limit=12, seed=None):
+def select_diverse_recipes(ranked, limit=3, seed=None):
 
     remaining = list(ranked)
     selected = []
@@ -380,7 +380,8 @@ def select_diverse_recipes(ranked, limit=12, seed=None):
             if matched:
                 score -= 0.08 * len(matched & used_ingredients) / len(matched)
 
-            return score
+            # Rank soonest expiry first, then break ties by relevance and diversity.
+            return item.get("expiryPriority", (False, 0)), score
 
         best = max(
             remaining,

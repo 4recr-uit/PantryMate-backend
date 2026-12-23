@@ -27,7 +27,7 @@ DB_PATH = BASE_DIR / "data/chroma_db"
 
 EMBEDDING_MODEL = "qwen3-embedding:0.6b"
 
-TOP_K = 12
+TOP_K = 3
 
 CANDIDATE_LIMIT = 500
 
@@ -46,32 +46,20 @@ collection = client.get_collection(
     embedding_function=None
 )
 
-def uses_priority_ingredient(
-    result,
-    priority_names,
-    allow_unverified=False
-):
-
-    valid_statuses = {
-        "sufficient",
-        "insufficient"
-    }
-
-    if allow_unverified:
-
-        valid_statuses.update({
-            "incompatible_unit",
-            "unknown_quantity"
-        })
-
-    return any(
-        ingredient["canonicalName"] in priority_names
-        and ingredient["status"] in valid_statuses
-        for ingredient in result["matching"]["ingredients"]
-    )
+def expiry_priority(item, expiry_days):
+    # Prefer verified matches. Never count a possible substitution as an exact match.
+    matches = [
+        (ingredient["status"] in ("sufficient", "insufficient"),
+         8 - expiry_days[ingredient["canonicalName"]])
+        for ingredient in item["matching"]["ingredients"]
+        if ingredient["canonicalName"] in expiry_days
+        and ingredient["status"] in ("sufficient", "insufficient", "unknown_quantity", "incompatible_unit")
+        and ingredient.get("reviewReason") != "possible_substitution"
+    ]
+    return max(matches, default=(False, 0))
 
 
-def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=TOP_K):
+def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=TOP_K, previous_recipe_ids=None):
 
     if language not in ("vi", "en"):
         raise ValueError("Unsupported recipe language")
@@ -110,30 +98,11 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=T
     # EXPIRY PRIORITY
     # ====================================
 
-    urgent_inventory = [
-        item for item in available
-        if 0 <= item["daysUntilExpiry"] <= 7
-    ]
-
-    priority_names = set()
-
-    if urgent_inventory:
-        nearest_expiry = min(
-            item["daysUntilExpiry"]
-            for item in urgent_inventory
-        )
-
-        priority_names = {
-            normalize_name(item["name"])
-            for item in urgent_inventory
-            if item["daysUntilExpiry"] == nearest_expiry
-        }
-
-    print(
-        "Priority ingredients:",
-        sorted(priority_names)
-    )
-
+    previous = set(previous_recipe_ids or [])
+    expiry_days = {}
+    for item in available:
+        if item["daysUntilExpiry"] <= 7:
+            expiry_days.setdefault(normalize_name(item["name"]), item["daysUntilExpiry"])
 
     # =============================
     # 2. LOAD RECIPE CATALOG
@@ -332,20 +301,16 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=T
                     ):
                 continue
 
+            result["expiryPriority"] = expiry_priority(result, expiry_days)
             ranked.append(result)
 
-        # Tìm thêm ứng viên nếu chưa đủ số món yêu cầu
-        has_priority_candidate = any(
-        uses_priority_ingredient(item, priority_names)
-            for item in ranked
-        )
-
-        if candidate_limit >= total_indexed:
-            break
-
-        if len(ranked) >= limit and (
-            not priority_names
-            or has_priority_candidate
+        fresh = [item for item in ranked if item["recipe"]["id"] not in previous]
+        # Expand retrieval when the nearest batch or enough new matches are absent.
+        nearest = 8 - min(expiry_days.values()) if expiry_days else 0
+        if candidate_limit >= total_indexed or (
+            len(fresh) >= limit and (not nearest or any(
+                item["expiryPriority"] == (True, nearest) for item in fresh
+            ))
         ):
             break
 
@@ -361,98 +326,13 @@ def suggest_recipes(inventory, language="vi", excluded_ingredients=None, limit=T
     # 6. HYBRID RANKING
     # =============================
 
-    ranked.sort(
-            key=lambda item: item["scores"]["finalScore"],
-            reverse=True
-            )
-
-    main_candidates = [
-            item for item in ranked
-            if item["hasMainIngredient"]
-            and item["scores"]["mainIngredientScore"] > 0
-            ]
-
-    # Nếu đủ số món yêu cầu chứa nguyên liệu chính,
-    # chỉ chọn trong nhóm đó.
-
-    # ====================================
-    # PRIORITY-AWARE RECIPE SELECTION
-    # ====================================
-
-    priority_candidates = [
-        item for item in ranked
-            if uses_priority_ingredient(item, priority_names)
-        ]
-
-    # Fallback khi khớp tên nguyên liệu ưu tiên
-    # nhưng chưa xác nhận được định lượng.
-    if not priority_candidates:
-        priority_candidates = [
-            item for item in ranked
-            if uses_priority_ingredient(
-                item,
-                priority_names,
-                allow_unverified=True
-            )
-    ]
-
-    if priority_candidates:
-        print(
-            "Priority fallback: "
-            "ingredient quantity requires confirmation"
-        )
-
-    priority_candidates.sort(
-        key=lambda item: item["scores"]["finalScore"],
-        reverse=True
-        )
-
-    print(
-        "Priority recipe candidates:",
-        len(priority_candidates)
-        )
-
-    selection_pool = (
-        main_candidates
-        if len(main_candidates) >= limit
-        else ranked
-        )
-
-    if priority_candidates:
-
-        best_priority = priority_candidates[0]
-
-        selected = [best_priority]
-
-        selected_ids = {
-            best_priority["recipe"]["id"]
-            }
-
-        remaining = [
-            item for item in selection_pool
-            if item["recipe"]["id"] not in selected_ids
-            ]
-
-        if len(remaining) < limit - 1:
-
-            remaining = [
-                item for item in ranked
-                if item["recipe"]["id"] not in selected_ids
-                ]
-
-        selected.extend(
-            select_diverse_recipes(
-                remaining,
-                limit=limit - 1,
-                seed=selected
-                )
-            )
-
-    else:
-        selected = select_diverse_recipes(
-            selection_pool,
-            limit=limit
-            )
+    # Only repeat previous dishes when there are too few unseen matches.
+    selected = []
+    for repeat in (False, True):
+        pool = [item for item in ranked if (item["recipe"]["id"] in previous) == repeat]
+        selected.extend(select_diverse_recipes(pool, limit=limit - len(selected), seed=selected))
+        if len(selected) >= limit:
+            break
 
     print(
         "Selected recipes:",

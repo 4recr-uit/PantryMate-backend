@@ -5,7 +5,7 @@ from threading import BoundedSemaphore
 from typing import Literal, Annotated
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, FiniteFloat, StringConstraints
-from services.optimized_rag import suggest_recipes
+from services.optimized_rag import TOP_K, suggest_recipes
 from services.recipe_personalizer import personalize_recipes
 
 
@@ -53,7 +53,10 @@ class RecipeSuggestRequest(BaseModel):
         max_length=100
     )
 
-    limit: int = Field(default=12, ge=1, le=20)
+    limit: int = Field(default=TOP_K, ge=1, le=20)
+    previousRecipeIds: list[
+        Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=128)]
+    ] = Field(default_factory=list, max_length=100)
 
     useAI: bool = False
 
@@ -125,7 +128,8 @@ def suggest(request: RecipeSuggestRequest):
             inventory,
             language=request.language,
             excluded_ingredients=request.excludedIngredients,
-            limit=request.limit
+            limit=request.limit,
+            previous_recipe_ids=request.previousRecipeIds
         )
 
         # AI Personalization là tùy chọn

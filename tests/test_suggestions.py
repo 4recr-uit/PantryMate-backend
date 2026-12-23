@@ -52,13 +52,24 @@ class SuggestionTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             return self.rag.suggest_recipes(self.inventory, language="en", **kwargs)["recipes"]
 
-    def test_default_returns_twelve_unique_recipes(self):
+    def test_default_returns_three_unique_recipes(self):
         recipes = self.suggest()
-        self.assertEqual(12, len(recipes))
-        self.assertEqual(12, len({r["sourceRecipeId"] for r in recipes}))
+        self.assertEqual(3, len(recipes))
+        self.assertEqual(3, len({r["sourceRecipeId"] for r in recipes}))
         self.assertTrue(all(r["steps"] and r["ingredients"] for r in recipes))
         self.assertTrue(any("onion" in r["matchedInventoryNames"] for r in recipes))
         self.assertGreater(len({n for r in recipes for n in r["matchedInventoryNames"]}), 3)
+
+    def test_rotation_and_fallback(self):
+        previous = [r["sourceRecipeId"] for r in self.suggest()]
+        next_ids = [r["sourceRecipeId"] for r in self.suggest(previous_recipe_ids=previous)]
+        self.assertEqual(3, len(next_ids))
+        self.assertTrue(set(previous).isdisjoint(next_ids))
+        all_ids = [r["id"] for r in self.catalog]
+        self.assertEqual(3, len(self.suggest(previous_recipe_ids=all_ids)))
+
+    def test_urgent_first(self):
+        self.assertIn("onion", self.suggest()[0]["matchedInventoryNames"])
 
     def test_requested_limits(self):
         for limit in (1, 5, 20):
@@ -72,7 +83,7 @@ class SuggestionTests(unittest.TestCase):
 
     def test_exclusions_still_apply(self):
         recipes = self.suggest(excluded_ingredients=["onion"])
-        self.assertEqual(12, len(recipes))
+        self.assertEqual(3, len(recipes))
         self.assertTrue(all("onion" not in r["matchedInventoryNames"] for r in recipes))
 
     def test_empty_inventory_does_not_fill_with_unrelated_recipes(self):
